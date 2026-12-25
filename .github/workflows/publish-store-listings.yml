@@ -1,0 +1,21 @@
+name: Publish Store Listings
+
+on:
+  workflow_dispatch:
+    inputs:
+      pricing_only:
+        description: 'Skip store listing upload and synchronize Play Billing catalog pricing only'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  publish-listings:
+    permissions:
+      contents: read
+    uses: JohNan/android-workflows/.github/workflows/publish-store-listings.yml@v1
+    with:
+      package_name: com.johnan.template
+      pricing_only: ${{ inputs.pricing_only }}
+      sync_pricing: false
+    secrets: inherit

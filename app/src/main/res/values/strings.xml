@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brand_name">AndroidAppTemplate</string>
+
+    <!-- Navigation & Actions -->
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_add_item">Add item</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Home -->
+    <string name="home_empty_title">No items yet</string>
+    <string name="home_empty_subtitle">Tap the + button to create your first sample item.</string>
+    <string name="home_new_item_title">New Item</string>
+    <string name="home_new_item_label">Title</string>
+    <string name="action_create">Create</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_system">System Default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_section_updates">Updates &amp; Version</string>
+    <string name="settings_app_updates_title">App Updates</string>
+    <string name="settings_app_updates_desc_idle">Check Google Play for new releases</string>
+    <string name="settings_app_updates_checking">Checking for updates…</string>
+    <string name="settings_app_updates_up_to_date">App is up to date</string>
+    <string name="settings_app_updates_available">Update available (build %1$d)</string>
+    <string name="settings_app_updates_downloading">Downloading update…</string>
+    <string name="settings_app_updates_ready">Update downloaded — restart to install</string>
+    <string name="settings_app_updates_error">Could not check Google Play for updates</string>
+    <string name="settings_app_updates_check_action">Check</string>
+    <string name="settings_app_updates_restart_action">Restart</string>
+    <string name="settings_version_format">Version %1$s (%2$d)</string>
+
+    <!-- In-App Updates Banner -->
+    <string name="update_available_banner_title">Update Available</string>
+    <string name="update_available_banner_desc">A new version is ready to download.</string>
+    <string name="update_available_action">Update</string>
+    <string name="update_downloaded_banner_title">Update Ready to Install</string>
+    <string name="update_downloaded_banner_desc">Restart the app to complete the update.</string>
+    <string name="update_restart_action">Restart</string>
+</resources>

@@ -1,0 +1,28 @@
+# Gradle & Android Build Outputs
+.gradle/
+**/build/
+!src/**/build/
+local.properties
+
+# IDE & Editor
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Keystores & Secrets
+*.jks
+*.keystore
+play-service-account.json
+johantestproject-*.json
+
+# Test & Coverage Reports
+**/jacoco/
+**/reports/
+**/outputs/
+**/screenshots/
+
+# Python Bytecode
+__pycache__/
+*.py[cod]
+.keystore.env

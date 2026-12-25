@@ -1,0 +1,29 @@
+name: Build Debug APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_tests:
+        description: 'Run tests before building'
+        required: false
+        type: boolean
+        default: true
+      version_name:
+        description: 'Version name override (optional, e.g. 1.0.0)'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  build-debug:
+    permissions:
+      contents: read
+    uses: JohNan/android-workflows/.github/workflows/build-debug.yml@v1
+    with:
+      include_tests: ${{ inputs.include_tests }}
+      version_name: ${{ inputs.version_name }}
+      test_task: ':core:test :app:testDebugUnitTest'
+      artifact_prefix: template-debug
+      application_id: com.johnan.template.debug
+      app_display_name: 'AndroidAppTemplate (Debug)'
+    secrets: inherit
