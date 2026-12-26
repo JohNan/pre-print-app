@@ -34,7 +34,7 @@ open class PrintJobLauncher(
             .setResolution(
                 PrintAttributes.Resolution(
                     "preprint_$dpi",
-                    "PrePrint $dpi DPI",
+                    "ToScale $dpi DPI",
                     dpi,
                     dpi,
                 ),

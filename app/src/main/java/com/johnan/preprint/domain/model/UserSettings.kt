@@ -18,6 +18,7 @@ data class UserSettings(
     val safeMarginMm: Float = DEFAULT_SAFE_MARGIN_MM,
     val outputDpi: OutputDpi = OutputDpi.DPI_300,
     val autoTrimIncomingPdf: Boolean = true,
+    val hasCompletedOnboarding: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_SAFE_MARGIN_MM = 5f

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Paper sheet outline with dog-ear corner -->
+    <path
+        android:pathData="M36.5,28 L63,28 L75,40 L75,76.5 A3.5,3.5 0 0,1 71.5,80 L36.5,80 A3.5,3.5 0 0,1 33,76.5 L33,31.5 A3.5,3.5 0 0,1 36.5,28 Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Dog-ear fold crease -->
+    <path
+        android:pathData="M63,28 L63,37.5 A2.5,2.5 0 0,0 65.5,40 L75,40"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+
+    <!-- Ruler ticks along left margin -->
+    <path
+        android:pathData="M33.5,36 H36.8 M33.5,44 H36.0 M33.5,52 H36.8 M33.5,60 H36.0 M33.5,68 H36.8"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+
+    <!-- Bold corner crop brackets -->
+    <path
+        android:pathData="M40,48 L40,43 L45,43 M63,43 L68,43 L68,48 M68,60 L68,65 L63,65 M45,65 L40,65 L40,60"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+
+    <!-- Inner scaled image silhouette: sun + mountains -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M58.3,49.5 A2.3,2.3 0 1,0 62.9,49.5 A2.3,2.3 0 1,0 58.3,49.5 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M44,61.5 L50.8,51.2 L55.4,57.4 L59.4,53.4 L64.5,61.5 Z" />
+
+    <!-- Bottom dimension bar -->
+    <path
+        android:pathData="M41.5,70.5 V74.5 M66.5,70.5 V74.5 M41.5,72.5 H66.5"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+</vector>

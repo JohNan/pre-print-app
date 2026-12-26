@@ -129,7 +129,7 @@ class PrePrintService : PrintService() {
         val notification =
             NotificationCompat
                 .Builder(this, NOTIFICATION_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_launcher_foreground)
+                .setSmallIcon(R.drawable.ic_notification_print)
                 .setContentTitle(getString(R.string.notification_incoming_job_title))
                 .setContentText(getString(R.string.notification_incoming_job_text))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -173,7 +173,7 @@ class PrePrintService : PrintService() {
             capabilitiesBuilder.addResolution(
                 PrintAttributes.Resolution(
                     "preprint_${dpi.dpi}",
-                    "PrePrint ${dpi.dpi} DPI",
+                    "ToScale ${dpi.dpi} DPI",
                     dpi.dpi,
                     dpi.dpi,
                 ),

@@ -10,13 +10,21 @@ import com.johnan.preprint.core.PaperSize
 import com.johnan.preprint.domain.model.AppThemeMode
 import com.johnan.preprint.domain.model.UserSettings
 import com.johnan.preprint.domain.repository.PreferencesRepository
+import com.johnan.preprint.service.PrintServiceState
 import com.johnan.preprint.service.PrintServiceStatusHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+
+enum class OnboardingGateState {
+    LOADING,
+    REQUIRED,
+    COMPLETED,
+}
 
 class SettingsViewModel(
     private val preferencesRepository: PreferencesRepository,
@@ -28,6 +36,23 @@ class SettingsViewModel(
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = UserSettings(),
         )
+
+    val onboardingGateState: StateFlow<OnboardingGateState> =
+        preferencesRepository.userSettingsFlow
+            .map { settings ->
+                if (settings.hasCompletedOnboarding) {
+                    OnboardingGateState.COMPLETED
+                } else {
+                    OnboardingGateState.REQUIRED
+                }
+            }.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = OnboardingGateState.LOADING,
+            )
+
+    private val _printServiceState = MutableStateFlow(printServiceStatusHelper.getPrintServiceState())
+    val printServiceState: StateFlow<PrintServiceState> = _printServiceState.asStateFlow()
 
     private val _canDrawOverlays = MutableStateFlow(printServiceStatusHelper.canDrawOverlays())
     val canDrawOverlays: StateFlow<Boolean> = _canDrawOverlays.asStateFlow()
@@ -84,6 +109,7 @@ class SettingsViewModel(
     }
 
     fun refreshServiceStatus() {
+        _printServiceState.value = printServiceStatusHelper.getPrintServiceState()
         _canDrawOverlays.value = printServiceStatusHelper.canDrawOverlays()
         _areNotificationsEnabled.value = printServiceStatusHelper.areNotificationsEnabled()
     }
@@ -91,4 +117,6 @@ class SettingsViewModel(
     fun printSettingsIntent(): Intent = printServiceStatusHelper.createPrintSettingsIntent()
 
     fun overlayPermissionIntent(): Intent = printServiceStatusHelper.createOverlayPermissionIntent()
+
+    fun notificationSettingsIntent(): Intent = printServiceStatusHelper.createNotificationSettingsIntent()
 }

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ToScale is a free, open-source Android utility to crop, scale, and position images or incoming print jobs to exact physical dimensions (mm, cm, or in) before ink hits paper.">
+  <title>ToScale — Exact-Size Printing for Android</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ToScale home">
+        <img class="brand-icon" src="assets/icon.svg" width="32" height="32" alt="">
+        <span>ToScale</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#why">Why</a>
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="#how-to-use">How to Use</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://github.com/JohNan/pre-print-app/releases/latest">Download APK</a>
+        <a class="nav-muted" href="https://github.com/JohNan/pre-print-app">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Android thinks every image deserves to be a full-page poster. <span class="accent-text">Your ink cartridge disagrees.</span></h1>
+          <p class="hero-subtitle">
+            ToScale is a free, open-source Android utility that lets you crop, scale, and position images or incoming print jobs to exact physical dimensions (<code>mm</code>, <code>cm</code>, or <code>in</code>) before ink hits paper.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/JohNan/pre-print-app/releases/latest">Download Latest APK</a>
+            <a class="btn btn-secondary" href="#how-to-use">How to Use</a>
+          </div>
+          <p class="hero-meta">Android 10+ (API 29) &middot; Free &amp; Open Source &middot; 100% On-Device</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-paper-stage">
+            <div class="hero-sheet">
+              <div class="hero-sheet-margin">
+                <div class="hero-snap-v"></div>
+                <div class="hero-snap-h"></div>
+                <div class="hero-placed-photo">
+                  <div class="hero-dim-pill">45 &times; 35 mm</div>
+                  <div class="hero-photo-art"></div>
+                </div>
+              </div>
+              <span class="hero-sheet-label">A4 &middot; 210 &times; 297 mm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why ToScale Exists -->
+    <section class="section" id="why" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="why-heading">Why ToScale Exists</h2>
+          <p>
+            Android’s built-in print dialog lets you pick paper size, copies, and color—and gives you <strong>zero control over physical print size or placement</strong>. Need a <code>45 &times; 35 mm</code> passport photo, a <code>50 mm</code> sticker, or a small shipping label tucked into the corner of an A4 sheet? Android either stretches it edge-to-edge, clips the edges, or drops it dead-center at some mystery scale. Printing from Chrome, Gmail, or PDF viewers also gives you no way to trim giant white borders before printing.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <figure class="compare-card compare-bad">
+            <div class="compare-stage">
+              <svg class="compare-svg" viewBox="0 0 220 260" role="img" aria-label="Stock Android Print stretching and clipping a small photo across an entire A4 page">
+                <defs>
+                  <clipPath id="stock-paper-clip">
+                    <rect x="42" y="16" width="136" height="192" rx="4"/>
+                  </clipPath>
+                  <linearGradient id="stock-photo-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#94A3B8"/>
+                    <stop offset="100%" stop-color="#64748B"/>
+                  </linearGradient>
+                </defs>
+                <!-- Paper shadow -->
+                <rect x="46" y="21" width="136" height="192" rx="4" fill="rgba(15, 23, 42, 0.16)"/>
+                <!-- A4 sheet -->
+                <rect x="42" y="16" width="136" height="192" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <!-- Blown-up clipped photo -->
+                <g clip-path="url(#stock-paper-clip)">
+                  <rect x="8" y="-10" width="204" height="244" fill="url(#stock-photo-grad)" fill-opacity="0.35"/>
+                  <circle cx="152" cy="74" r="30" fill="#64748B" fill-opacity="0.5"/>
+                  <path d="M-2,216 L76,84 L132,148 L174,102 L232,216 Z" fill="#475569" fill-opacity="0.6"/>
+                  <!-- Clipped edge hazard stripes -->
+                  <rect x="42" y="16" width="136" height="8" fill="#DC2626" fill-opacity="0.72"/>
+                  <rect x="42" y="200" width="136" height="8" fill="#DC2626" fill-opacity="0.72"/>
+                  <rect x="42" y="16" width="8" height="192" fill="#DC2626" fill-opacity="0.72"/>
+                  <rect x="170" y="16" width="8" height="192" fill="#DC2626" fill-opacity="0.72"/>
+                </g>
+                <!-- Stamp badge -->
+                <g transform="translate(110 232)">
+                  <rect x="-54" y="-12" width="108" height="24" rx="12" fill="#FEE2E2" stroke="#FCA5A5"/>
+                  <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C" font-family="system-ui, sans-serif">EDGES CLIPPED</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              <strong>Stock Android Print</strong>
+              <span>Hope you wanted a poster.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="compare-card compare-good">
+            <div class="compare-stage">
+              <svg class="compare-svg" viewBox="0 0 220 260" role="img" aria-label="ToScale placing an exact 45 by 35 millimetre photo cleanly inside safe margins with snap guides">
+                <defs>
+                  <linearGradient id="toscale-photo-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4F46E5"/>
+                    <stop offset="100%" stop-color="#6366F1"/>
+                  </linearGradient>
+                </defs>
+                <!-- Paper shadow -->
+                <rect x="46" y="21" width="136" height="192" rx="4" fill="rgba(15, 23, 42, 0.16)"/>
+                <!-- A4 sheet -->
+                <rect x="42" y="16" width="136" height="192" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <!-- Dashed safe margin -->
+                <rect x="52" y="26" width="116" height="172" rx="2" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3"/>
+                <!-- Blue snap guides -->
+                <line x1="52" y1="16" x2="52" y2="208" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 2"/>
+                <line x1="42" y1="26" x2="178" y2="26" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 2"/>
+                <!-- Exact 45 x 35 mm placed photo -->
+                <rect x="52" y="26" width="44" height="34" rx="2" fill="url(#toscale-photo-grad)"/>
+                <circle cx="85" cy="36" r="4" fill="#E0E7FF"/>
+                <path d="M52,60 L66,42 L75,51 L83,44 L96,60 Z" fill="#E0E7FF"/>
+                <!-- Precision corner ticks -->
+                <g fill="none" stroke="#312E81" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M50,31 L50,24 L57,24"/>
+                  <path d="M91,24 L98,24 L98,31"/>
+                  <path d="M50,55 L50,62 L57,62"/>
+                  <path d="M91,62 L98,62 L98,55"/>
+                </g>
+                <!-- Live dimension pill -->
+                <g transform="translate(74 75)">
+                  <rect x="-32" y="-9" width="64" height="18" rx="9" fill="#1E1B4B"/>
+                  <text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#E0E7FF" font-family="ui-monospace, monospace">45 × 35 mm</text>
+                </g>
+                <!-- Stamp badge -->
+                <g transform="translate(110 232)">
+                  <rect x="-58" y="-12" width="116" height="24" rx="12" fill="#E0E7FF" stroke="#A5B4FC"/>
+                  <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#3730A3" font-family="system-ui, sans-serif">EXACT SCALE</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              <strong>With ToScale</strong>
+              <span>Measured to the millimetre.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <ul class="use-case-pills" aria-label="Common use cases">
+          <li>Passport &amp; ID photos</li>
+          <li>Stickers &amp; decals</li>
+          <li>Craft &amp; sewing patterns</li>
+          <li>Shipping &amp; box labels</li>
+          <li>Trimming giant PDF margins</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-alt" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="features-heading">Built for Precision, Not Guesswork</h2>
+          <p>Everything runs locally on a canonical millimetre geometry engine—no cloud uploads, no mystery DPI math.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h3M3 15h3M9 3v3M15 3v3"/>
+              </svg>
+            </div>
+            <h3>Exact Physical Layout</h3>
+            <p>Work in <code>mm</code>, <code>cm</code>, or <code>in</code> across 7 paper sizes (<code>A4</code>, <code>A5</code>, <code>A3</code>, <code>Letter</code>, <code>Legal</code>, <code>10&times;15 cm / 4&times;6 in</code>, <code>13&times;18 cm / 5&times;7 in</code>), Portrait or Landscape, with a custom safe margin.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>
+              </svg>
+            </div>
+            <h3>Interactive Paper Canvas</h3>
+            <p>1-finger drag and 2-finger pinch zoom directly on an aspect-accurate sheet, complete with magnetic snap guides, subtle haptics, and safe-margin or edge clipping warnings.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V2h12v7"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+            </div>
+            <h3>ToScale Virtual Printer</h3>
+            <p>Intercept print jobs from any app via the built-in <strong>ToScale</strong> print service. Step through multi-page PDFs and automatically trim wasted white borders.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v14a2 2 0 0 0 2 2h14"/>
+                <path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+              </svg>
+            </div>
+            <h3>Crop &amp; Rotate</h3>
+            <p>Trim with draggable corner handles and rule-of-thirds guides using presets (<code>Free</code>, <code>1:1</code>, <code>4:3</code>, <code>3:2</code>, <code>16:9</code>, <code>ISO 1:&radic;2</code>, <code>ISO &radic;2:1</code>) and crisp 90&deg; rotation steps.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M12 18v-6M9 15l3 3 3-3"/>
+              </svg>
+            </div>
+            <h3>Print or Export High-DPI PDF</h3>
+            <p>Render print-ready PostScript PDFs at <code>300</code> or <code>600 DPI</code>. Send straight to a real printer through Android Print, share the PDF, or save it anywhere via the file picker.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" fill-opacity="0.22"/>
+              </svg>
+            </div>
+            <h3>Material 3 &amp; Dynamic Color</h3>
+            <p>Clean edge-to-edge interface with System, Light, and Dark themes plus optional Material You dynamic color on Android 12+.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- First-Time Setup -->
+    <section class="section" id="setup" aria-labelledby="setup-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="setup-heading">First-Time Setup</h2>
+          <p>Up and printing accurately in under a minute. The built-in Setup Wizard walks you through every step—and you can re-run it anytime from Settings.</p>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Install &amp; Launch ToScale</h3>
+              <p>Grab the latest APK from <a href="https://github.com/JohNan/pre-print-app/releases/latest">GitHub Releases</a>, install it, and open ToScale. The first-run Setup Wizard starts automatically and lets you revisit these steps later from Settings.</p>
+            </div>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Enable ToScale Print Service</h3>
+              <p>Turn on the virtual printer in Android Print Settings: <em>Settings &rarr; Connected devices &rarr; Printing &rarr; ToScale &rarr; On</em>. (Exact menu names vary slightly by manufacturer.)</p>
+            </div>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Permissions &amp; Auto-Launch</h3>
+              <p>Grant <strong>Notifications</strong> (Android 13+) for tap-to-scale print alerts when sending jobs from another app. Optionally allow <strong>Display over other apps</strong> to enable Instant Auto-Launch when printing.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="section section-alt" id="how-to-use" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="how-heading">Three Ways to Start a Print</h2>
+          <p>Whether you are printing a web receipt, sharing a gallery photo, or starting from scratch, ToScale lands you on the exact same sheet editor.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="workflow-tag">Any App</span>
+            <h3>1. Print from any app (Virtual Printer)</h3>
+            <p>Hit <strong>Print</strong> &rarr; choose <strong>ToScale</strong> &rarr; tap the notification (or let Instant Auto-Launch open it) &rarr; pick a page or auto-trim white margins &rarr; dial in exact <code>mm</code>/<code>cm</code>/<code>in</code> size &amp; position &rarr; tap <strong>Print</strong> and pick your real printer.</p>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-tag">Photos &amp; Gallery</span>
+            <h3>2. Share an image</h3>
+            <p>Tap <strong>Share</strong> in Photos, Gallery, or any image viewer &rarr; pick <strong>ToScale</strong> &rarr; crop, scale, and snap it where you want on the sheet &rarr; print directly or export a print-ready PDF.</p>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-tag">Direct Launch</span>
+            <h3>3. Pick directly inside ToScale</h3>
+            <p>Open ToScale &rarr; tap <strong>Pick Image</strong> &rarr; dial in your layout with the <code>Size</code>, <code>Position</code> (3&times;3 align + <code>X</code>/<code>Y</code>), and <code>Paper</code> tabs &rarr; send to Android Print, share the PDF, or save it to disk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary>Why does ToScale ask for Notification and Overlay permissions?</summary>
+            <div class="accordion-content">
+              <p>On modern Android versions, background services (like a virtual printer) aren’t allowed to pop an app window straight to the foreground. <strong>Notifications</strong> (Android 13+) let ToScale show a tap-to-scale alert as soon as a print job arrives. <strong>Display over other apps</strong> is completely optional and only enables <em>Instant Auto-Launch</em> so the editor opens automatically when you print from another app.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Why don’t I see ToScale in my printer list?</summary>
+            <div class="accordion-content">
+              <p>Android disables newly installed print services until you toggle them on. Open <em>Settings &rarr; Connected devices &rarr; Printing &rarr; ToScale</em> and switch it <strong>On</strong>. If it still doesn’t appear in the print dialog’s printer dropdown, tap <em>All printers&hellip;</em> to reveal it. You can also reopen the in-app Setup Wizard from Settings for a direct shortcut.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Does ToScale need storage permissions or upload my files?</summary>
+            <div class="accordion-content">
+              <p>No broad storage permissions and no uploads. Images come in through Android’s system Photo Picker, Share intents, or the virtual print service; PDFs are exported through the system Save dialog or <code>FileProvider</code> share sheet. Everything is cropped, scaled, and rendered <strong>100% on-device</strong>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Which Android versions and paper sizes are supported?</summary>
+            <div class="accordion-content">
+              <p>ToScale requires <strong>Android 10 (API 29) or newer</strong>. Supported paper sizes are <code>A4</code>, <code>A5</code>, <code>A3</code>, <code>Letter</code>, <code>Legal</code>, <code>10&times;15 cm / 4&times;6 in</code>, and <code>13&times;18 cm / 5&times;7 in</code>—in both Portrait and Landscape orientations, with configurable safe margins and <code>300</code> or <code>600 DPI</code> PDF output.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.svg" width="24" height="24" alt="">
+        <span>ToScale</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/JohNan/pre-print-app">GitHub Repository</a>
+        <a href="https://github.com/JohNan/pre-print-app/releases">Releases</a>
+        <a href="https://github.com/JohNan/pre-print-app/blob/main/ARCHITECTURE.md">ARCHITECTURE.md</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

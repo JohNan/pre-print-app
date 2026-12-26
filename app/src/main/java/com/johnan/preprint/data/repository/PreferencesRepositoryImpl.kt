@@ -48,4 +48,8 @@ class PreferencesRepositoryImpl(
     override suspend fun setAutoTrimIncomingPdf(enabled: Boolean) {
         appPreferences.setAutoTrimIncomingPdf(enabled)
     }
+
+    override suspend fun setOnboardingCompleted(completed: Boolean) {
+        appPreferences.setOnboardingCompleted(completed)
+    }
 }

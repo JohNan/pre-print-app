@@ -1,13 +1,19 @@
-# PrePrint
+# ToScale
 
-Precision print scaling, cropping, and positioning utility for Android. Share an image, pick a photo, or print through the **PrePrint Scaler** virtual printer to place content at exact physical dimensions (`mm`, `cm`, or `in`) before sending it to a real printer or exporting a print-ready PDF.
+**Android thinks every image deserves to be a full-page poster. Your ink cartridge disagrees.**
+
+Android's built-in print dialog gives you zero control over physical print size or placement—small photos get blown up, clipped, or dropped at mystery scale, and giant PDF margins stay right where they are. **ToScale** fixes that: share an image, pick a photo, or print through the **ToScale** virtual printer to crop, scale, and place content at exact physical dimensions (`mm`, `cm`, or `in`) before ink hits paper or you export a print-ready PDF.
+
+- **[Documentation & User Guide](https://johnan.github.io/pre-print-app/)**
+- **[Download Latest Release APK](https://github.com/JohNan/pre-print-app/releases/latest)**
 
 ## Features
+- **First-Run Setup Wizard**: Guides you through enabling the **ToScale** print service, granting Notifications (Android 13+), and enabling optional Instant Auto-Launch—replayable anytime from Settings.
 - **Exact Physical Layout**: Canonical millimetre coordinate engine (`:preprint-core`) supporting 7 paper sizes, Portrait/Landscape orientation, custom safe margins, and 300/600 DPI output.
 - **Interactive Paper Canvas**: Elevated aspect-accurate sheet preview with 1-finger drag, 2-finger pinch zoom, magnetic snap guides with haptic feedback, dashed safe-margin overlays, and live physical dimension readouts.
 - **Numeric Controls & Alignment**: Scale slider, exact `W`, `H`, `%`, `X`, and `Y` inputs, `Fit Safe` / `Fit Page`, 90° rotation, and 3×3 alignment grid.
 - **Crop & Rotate Editor**: Draggable corner handles and crop interior, rule-of-thirds overlay, and preset aspect ratios (`Free`, `1:1`, `4:3`, `3:2`, `16:9`, `ISO 1:√2`, `ISO √2:1`).
-- **Virtual Print Service**: Intercept print jobs from any app via **PrePrint Scaler**, step through multi-page PDFs, and optionally auto-trim surrounding white margins.
+- **Virtual Print Service**: Intercept print jobs from any app via the **ToScale** virtual printer, step through multi-page PDFs, and optionally auto-trim surrounding white margins.
 - **PDF Export & Share**: Save print-ready PDFs via Storage Access Framework or share directly via `FileProvider`.
 - **Material 3 UI**: Edge-to-edge layout with System/Light/Dark theme modes and Material You dynamic color support.
 

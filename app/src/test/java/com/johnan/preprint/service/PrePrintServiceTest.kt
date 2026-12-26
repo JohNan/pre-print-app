@@ -26,6 +26,29 @@ class PrePrintServiceTest {
         val overlayIntent = helper.createOverlayPermissionIntent()
         assertEquals(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, overlayIntent.action)
         assertEquals("package:${context.packageName}", overlayIntent.dataString)
+
+        val notificationIntent = helper.createNotificationSettingsIntent()
+        assertEquals(Settings.ACTION_APP_NOTIFICATION_SETTINGS, notificationIntent.action)
+        assertEquals(context.packageName, notificationIntent.getStringExtra(Settings.EXTRA_APP_PACKAGE))
+        assertTrue(notificationIntent.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+    }
+
+    @Test
+    fun `getPrintServiceState returns valid state on API 35`() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val helper = PrintServiceStatusHelper(context)
+
+        val state = helper.getPrintServiceState()
+        assertTrue(state in PrintServiceState.entries)
+    }
+
+    @Test
+    @Config(application = Application::class, sdk = [29])
+    fun `getPrintServiceState returns UNKNOWN on API 29`() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val helper = PrintServiceStatusHelper(context)
+
+        assertEquals(PrintServiceState.UNKNOWN, helper.getPrintServiceState())
     }
 
     @Test

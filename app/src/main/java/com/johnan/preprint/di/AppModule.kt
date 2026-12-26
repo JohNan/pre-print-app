@@ -6,6 +6,7 @@ import com.johnan.preprint.data.preferences.AppPreferences
 import com.johnan.preprint.data.repository.PreferencesRepositoryImpl
 import com.johnan.preprint.domain.repository.PreferencesRepository
 import com.johnan.preprint.presentation.editor.EditorViewModel
+import com.johnan.preprint.presentation.onboarding.OnboardingViewModel
 import com.johnan.preprint.presentation.settings.SettingsViewModel
 import com.johnan.preprint.print.ExactScalePdfGenerator
 import com.johnan.preprint.print.PdfExportHelper
@@ -59,6 +60,13 @@ val appModule =
 
         viewModel {
             SettingsViewModel(
+                preferencesRepository = get(),
+                printServiceStatusHelper = get(),
+            )
+        }
+
+        viewModel {
+            OnboardingViewModel(
                 preferencesRepository = get(),
                 printServiceStatusHelper = get(),
             )

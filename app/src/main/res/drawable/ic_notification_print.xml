@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Paper sheet outline with top-right dog-ear -->
+    <path
+        android:pathData="M6,2.5 L14,2.5 L19.5,8 L19.5,20 A1.5,1.5 0 0,1 18,21.5 L6,21.5 A1.5,1.5 0 0,1 4.5,20 L4.5,4 A1.5,1.5 0 0,1 6,2.5 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+    <!-- Dog-ear flap -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,2.5 L14,7 A1,1 0 0,0 15,8 L19.5,8 Z" />
+    <!-- Inner crop corner brackets -->
+    <path
+        android:pathData="M7.5,12.2 L7.5,10 L9.7,10 M14.3,10 L16.5,10 L16.5,12.2 M16.5,15.8 L16.5,18 L14.3,18 M9.7,18 L7.5,18 L7.5,15.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <!-- Scaled inner frame -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10.1,11.8 L13.9,11.8 A0.6,0.6 0 0,1 14.5,12.4 L14.5,15.6 A0.6,0.6 0 0,1 13.9,16.2 L10.1,16.2 A0.6,0.6 0 0,1 9.5,15.6 L9.5,12.4 A0.6,0.6 0 0,1 10.1,11.8 Z" />
+</vector>
