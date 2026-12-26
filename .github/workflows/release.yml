@@ -88,8 +88,8 @@ jobs:
           mkdir -p dist
           APK_SRC=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -n 1)
           test -n "$APK_SRC"
-          cp "$APK_SRC" "dist/PrePrint-${VERSION_NAME}.apk"
-          (cd dist && sha256sum "PrePrint-${VERSION_NAME}.apk" > "PrePrint-${VERSION_NAME}.apk.sha256")
+          cp "$APK_SRC" "dist/ToScale-${VERSION_NAME}.apk"
+          (cd dist && sha256sum "ToScale-${VERSION_NAME}.apk" > "ToScale-${VERSION_NAME}.apk.sha256")
 
       - name: Upload Release Artifacts to GitHub Release
         uses: softprops/action-gh-release@v3

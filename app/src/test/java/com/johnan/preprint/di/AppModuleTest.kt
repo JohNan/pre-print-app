@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.johnan.preprint.data.media.MediaImporter
 import com.johnan.preprint.domain.repository.PreferencesRepository
 import com.johnan.preprint.presentation.editor.EditorViewModel
+import com.johnan.preprint.presentation.onboarding.OnboardingViewModel
 import com.johnan.preprint.presentation.settings.SettingsViewModel
 import com.johnan.preprint.print.ExactScalePdfGenerator
 import com.johnan.preprint.print.PdfExportHelper
@@ -46,5 +47,6 @@ class AppModuleTest {
         assertNotNull(koin.get<PrintServiceStatusHelper>())
         assertNotNull(koin.get<EditorViewModel>())
         assertNotNull(koin.get<SettingsViewModel>())
+        assertNotNull(koin.get<OnboardingViewModel>())
     }
 }

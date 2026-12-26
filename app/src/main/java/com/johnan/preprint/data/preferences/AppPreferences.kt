@@ -73,6 +73,7 @@ class AppPreferences(
                     preferences[KEY_OUTPUT_DPI]?.let { OutputDpi.fromName(it) }
                         ?: OutputDpi.DPI_300,
                 autoTrimIncomingPdf = preferences[KEY_AUTO_TRIM_INCOMING_PDF] ?: true,
+                hasCompletedOnboarding = preferences[KEY_ONBOARDING_COMPLETED] ?: false,
             )
         }
 
@@ -133,6 +134,12 @@ class AppPreferences(
         }
     }
 
+    suspend fun setOnboardingCompleted(completed: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_ONBOARDING_COMPLETED] = completed
+        }
+    }
+
     companion object {
         val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
         val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
@@ -142,5 +149,6 @@ class AppPreferences(
         val KEY_SAFE_MARGIN_MM = floatPreferencesKey("safe_margin_mm")
         val KEY_OUTPUT_DPI = stringPreferencesKey("output_dpi")
         val KEY_AUTO_TRIM_INCOMING_PDF = booleanPreferencesKey("auto_trim_incoming_pdf")
+        val KEY_ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
     }
 }

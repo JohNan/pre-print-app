@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="brand_name">PrePrint</string>
+    <string name="brand_name">ToScale</string>
 
     <!-- Virtual Print Service & Notifications -->
-    <string name="print_service_label">PrePrint Scaler</string>
-    <string name="print_service_printer_name">PrePrint Scaler</string>
+    <string name="print_service_label">ToScale</string>
+    <string name="print_service_printer_name">ToScale</string>
     <string name="print_service_printer_description">Scale &amp; position images before printing</string>
     <string name="notification_channel_incoming_jobs">Incoming Print Jobs</string>
     <string name="notification_incoming_job_title">Ready to scale &amp; print</string>
@@ -16,8 +16,10 @@
     <string name="action_apply">Apply</string>
     <string name="action_reset">Reset</string>
     <string name="action_open_print_settings">Open Print Settings</string>
+    <string name="action_open_settings">Open Settings</string>
     <string name="action_grant_permission">Grant</string>
     <string name="action_enable">Enable</string>
+    <string name="action_run_setup_wizard">Run Setup Wizard</string>
 
     <!-- Editor -->
     <string name="editor_pick_image">Pick Image</string>
@@ -29,8 +31,11 @@
     <string name="editor_printing">Preparing Print…</string>
     <string name="editor_empty_title">Ready to print precisely</string>
     <string name="editor_empty_subtitle">Pick an image or share one from any app to scale and position it accurately on paper.</string>
-    <string name="editor_empty_share_hint">Tip: Share images directly to PrePrint or print via the PrePrint Scaler virtual printer.</string>
+    <string name="editor_empty_share_hint">Tip: Share images directly to ToScale or print via the ToScale virtual printer.</string>
     <string name="editor_printer_card_title">Virtual Printer</string>
+    <string name="editor_printer_status_service_on">ToScale print service enabled</string>
+    <string name="editor_printer_status_service_off">ToScale print service not enabled</string>
+    <string name="editor_printer_status_service_unknown">Verify ToScale in Print Settings</string>
     <string name="editor_printer_status_notifications_on">Notifications enabled</string>
     <string name="editor_printer_status_notifications_off">Notifications disabled — enable for print alerts</string>
     <string name="editor_printer_status_overlay_on">Instant auto-launch enabled</string>
@@ -73,7 +78,7 @@
     <string name="editor_dpi_label">Output Quality</string>
     <string name="editor_dpi_format">%1$d DPI</string>
     <string name="editor_share_pdf_chooser">Share PDF</string>
-    <string name="editor_default_export_filename">preprint-output.pdf</string>
+    <string name="editor_default_export_filename">toscale-output.pdf</string>
     <string name="editor_canvas_description">Print layout preview canvas</string>
     <string name="editor_loading">Loading…</string>
 
@@ -105,15 +110,51 @@
     <string name="settings_default_safe_margin">Default Safe Margin: %1$s mm</string>
     <string name="settings_default_dpi">Default Output Quality</string>
     <string name="settings_auto_trim_title">Auto-trim incoming PDFs</string>
-    <string name="settings_auto_trim_desc">Automatically trim surrounding white margins when printing via PrePrint Scaler</string>
+    <string name="settings_auto_trim_desc">Automatically trim surrounding white margins when printing via ToScale</string>
     <string name="settings_section_virtual_printer">Virtual Printer</string>
-    <string name="settings_printer_help_desc">Enable &quot;PrePrint Scaler&quot; in Android Print Settings to intercept and scale print jobs from any app.</string>
+    <string name="settings_printer_help_desc">Enable &quot;ToScale&quot; in Android Print Settings to intercept and scale print jobs from any app.</string>
+    <string name="settings_print_service_title">ToScale</string>
+    <string name="settings_print_service_enabled">Enabled — ready to receive print jobs</string>
+    <string name="settings_print_service_disabled">Not enabled — turn on in Print Settings</string>
+    <string name="settings_print_service_unknown">Verify in Print Settings</string>
     <string name="settings_notifications_title">Print Job Notifications</string>
     <string name="settings_notifications_enabled">Allowed — shows tap-to-scale alerts</string>
     <string name="settings_notifications_disabled">Required on Android 13+ for incoming print job alerts</string>
     <string name="settings_overlay_title">Instant Auto-Launch</string>
-    <string name="settings_overlay_enabled">Allowed — opens PrePrint directly when printing</string>
-    <string name="settings_overlay_disabled">Optional — allows PrePrint to open immediately from the print service</string>
+    <string name="settings_overlay_enabled">Allowed — opens ToScale directly when printing</string>
+    <string name="settings_overlay_disabled">Optional — allows ToScale to open immediately from the print service</string>
     <string name="settings_section_about">About</string>
     <string name="settings_version_format">Version %1$s (%2$d)</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_format">Step %1$d of %2$d</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_close">Close</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_finish">Finish</string>
+    <string name="onboarding_welcome_title">Welcome to ToScale</string>
+    <string name="onboarding_welcome_subtitle">Scale, crop, and position images to exact physical dimensions before printing.</string>
+    <string name="onboarding_highlight_exact_title">Exact physical sizing</string>
+    <string name="onboarding_highlight_exact_desc">Set width, height, and margins in millimeters, centimeters, or inches.</string>
+    <string name="onboarding_highlight_printer_title">Virtual printer workflow</string>
+    <string name="onboarding_highlight_printer_desc">Intercept print jobs from any app via ToScale and adjust before printing.</string>
+    <string name="onboarding_highlight_pdf_title">Accurate PDF export</string>
+    <string name="onboarding_highlight_pdf_desc">Print directly or export print-ready PDFs at your chosen DPI.</string>
+    <string name="onboarding_printer_title">Enable ToScale</string>
+    <string name="onboarding_printer_subtitle">Turn on the virtual print service so you can print from any app directly into ToScale.</string>
+    <string name="onboarding_printer_step_1">Tap Open Print Settings below</string>
+    <string name="onboarding_printer_step_2">Tap ToScale</string>
+    <string name="onboarding_printer_step_3">Turn on the switch</string>
+    <string name="print_service_status_enabled">ToScale is enabled</string>
+    <string name="print_service_status_disabled">ToScale is not enabled yet</string>
+    <string name="print_service_status_unknown">Open Print Settings to verify status</string>
+    <string name="onboarding_permissions_title">Permissions</string>
+    <string name="onboarding_permissions_subtitle">Allow alerts for incoming print jobs and optionally enable instant auto-launch.</string>
+    <string name="onboarding_status_allowed">Allowed</string>
+    <string name="onboarding_status_not_allowed">Not allowed</string>
+    <string name="onboarding_status_optional">Optional</string>
+    <string name="onboarding_optional_badge">Optional</string>
+    <string name="onboarding_notifications_desc">Shows a tap-to-scale notification whenever a print job arrives via ToScale.</string>
+    <string name="onboarding_overlay_desc">Lets ToScale open immediately over other apps when you send a job to the virtual printer.</string>
 </resources>

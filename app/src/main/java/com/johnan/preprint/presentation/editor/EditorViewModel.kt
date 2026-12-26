@@ -25,6 +25,7 @@ import com.johnan.preprint.domain.repository.PreferencesRepository
 import com.johnan.preprint.print.PdfExportHelper
 import com.johnan.preprint.print.PrintJobLauncher
 import com.johnan.preprint.print.PrintRequest
+import com.johnan.preprint.service.PrintServiceState
 import com.johnan.preprint.service.PrintServiceStatusHelper
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,6 +63,7 @@ data class EditorUiState(
         ),
     val autoTrimEnabled: Boolean = true,
     val selectedControlTab: ControlTab = ControlTab.SIZE,
+    val printServiceState: PrintServiceState = PrintServiceState.UNKNOWN,
     val canDrawOverlays: Boolean = false,
     val areNotificationsEnabled: Boolean = true,
 ) {
@@ -100,6 +102,7 @@ class EditorViewModel(
     private val _uiState =
         MutableStateFlow(
             EditorUiState(
+                printServiceState = printServiceStatusHelper.getPrintServiceState(),
                 canDrawOverlays = printServiceStatusHelper.canDrawOverlays(),
                 areNotificationsEnabled = printServiceStatusHelper.areNotificationsEnabled(),
             ),
@@ -639,6 +642,7 @@ class EditorViewModel(
     fun refreshServiceStatus() {
         _uiState.update {
             it.copy(
+                printServiceState = printServiceStatusHelper.getPrintServiceState(),
                 canDrawOverlays = printServiceStatusHelper.canDrawOverlays(),
                 areNotificationsEnabled = printServiceStatusHelper.areNotificationsEnabled(),
             )

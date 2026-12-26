@@ -28,7 +28,7 @@ open class PdfExportHelper(
 
                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
                 val suffix = UUID.randomUUID().toString().take(8)
-                val targetFile = File(exportsDir, "PrePrint_${timestamp}_$suffix.pdf")
+                val targetFile = File(exportsDir, "ToScale_${timestamp}_$suffix.pdf")
                 outFile = targetFile
 
                 BufferedOutputStream(FileOutputStream(targetFile)).use { outputStream ->

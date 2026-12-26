@@ -8,12 +8,18 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.johnan.preprint.presentation.editor.EditorViewModel
 import com.johnan.preprint.presentation.navigation.AppNavHost
+import com.johnan.preprint.presentation.navigation.NavRoutes
+import com.johnan.preprint.presentation.settings.OnboardingGateState
 import com.johnan.preprint.presentation.settings.SettingsViewModel
 import com.johnan.preprint.presentation.theme.AppTheme
 import com.johnan.preprint.service.PrePrintService
@@ -38,16 +44,33 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val userSettings by settingsViewModel.userSettings.collectAsStateWithLifecycle()
+            val onboardingGateState by settingsViewModel.onboardingGateState.collectAsStateWithLifecycle()
+            var resolvedStartDestination by rememberSaveable { mutableStateOf<String?>(null) }
+
+            LaunchedEffect(onboardingGateState) {
+                if (resolvedStartDestination == null && onboardingGateState != OnboardingGateState.LOADING) {
+                    resolvedStartDestination =
+                        when (onboardingGateState) {
+                            OnboardingGateState.REQUIRED -> NavRoutes.ONBOARDING
+                            OnboardingGateState.COMPLETED -> NavRoutes.EDITOR
+                            OnboardingGateState.LOADING -> return@LaunchedEffect
+                        }
+                }
+            }
 
             AppTheme(
                 themeMode = userSettings.themeMode,
                 dynamicColor = userSettings.dynamicColor,
             ) {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    AppNavHost(
-                        editorViewModel = editorViewModel,
-                        settingsViewModel = settingsViewModel,
-                    )
+                    val startDestination = resolvedStartDestination
+                    if (startDestination != null) {
+                        AppNavHost(
+                            editorViewModel = editorViewModel,
+                            settingsViewModel = settingsViewModel,
+                            startDestination = startDestination,
+                        )
+                    }
                 }
             }
         }

@@ -97,6 +97,7 @@ import com.johnan.preprint.core.MeasurementUnit
 import com.johnan.preprint.core.OutputDpi
 import com.johnan.preprint.core.PaperOrientation
 import com.johnan.preprint.core.PaperSize
+import com.johnan.preprint.service.PrintServiceState
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -300,6 +301,7 @@ fun EditorScreen(
                 }
             } else {
                 EditorEmptyState(
+                    printServiceState = uiState.printServiceState,
                     notificationsEnabled = uiState.areNotificationsEnabled,
                     canDrawOverlays = uiState.canDrawOverlays,
                     onPickImage = {
@@ -308,7 +310,7 @@ fun EditorScreen(
                         )
                     },
                     onOpenPrintSettings = {
-                        context.startActivity(viewModel.printSettingsIntent())
+                        runCatching { context.startActivity(viewModel.printSettingsIntent()) }
                     },
                     modifier = contentModifier,
                 )
@@ -383,6 +385,7 @@ fun EditorScreen(
 
 @Composable
 private fun EditorEmptyState(
+    printServiceState: PrintServiceState,
     notificationsEnabled: Boolean,
     canDrawOverlays: Boolean,
     onPickImage: () -> Unit,
@@ -444,6 +447,18 @@ private fun EditorEmptyState(
                 Text(
                     text = stringResource(R.string.editor_printer_card_title),
                     style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text =
+                        stringResource(
+                            when (printServiceState) {
+                                PrintServiceState.ENABLED -> R.string.editor_printer_status_service_on
+                                PrintServiceState.DISABLED -> R.string.editor_printer_status_service_off
+                                PrintServiceState.UNKNOWN -> R.string.editor_printer_status_service_unknown
+                            },
+                        ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
                     text =

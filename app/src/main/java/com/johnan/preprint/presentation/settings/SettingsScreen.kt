@@ -1,6 +1,7 @@
 package com.johnan.preprint.presentation.settings
 
 import android.Manifest
+import android.app.Activity
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -34,11 +35,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -49,6 +54,7 @@ import com.johnan.preprint.core.OutputDpi
 import com.johnan.preprint.core.PaperOrientation
 import com.johnan.preprint.core.PaperSize
 import com.johnan.preprint.domain.model.AppThemeMode
+import com.johnan.preprint.service.PrintServiceState
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -56,17 +62,28 @@ import java.util.Locale
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     onBack: () -> Unit,
+    onOpenSetupWizard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val userSettings by viewModel.userSettings.collectAsStateWithLifecycle()
+    val printServiceState by viewModel.printServiceState.collectAsStateWithLifecycle()
     val canDrawOverlays by viewModel.canDrawOverlays.collectAsStateWithLifecycle()
     val areNotificationsEnabled by viewModel.areNotificationsEnabled.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val activity = context as? Activity
+    var hasRequestedNotificationPermission by remember { mutableStateOf(false) }
 
     val notificationPermissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+            hasRequestedNotificationPermission = true
             viewModel.refreshServiceStatus()
         }
+
+    val isNotificationsPermanentlyDenied =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            hasRequestedNotificationPermission &&
+            activity != null &&
+            !ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.POST_NOTIFICATIONS)
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshServiceStatus()
@@ -307,8 +324,47 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        OutlinedButton(onClick = { context.startActivity(viewModel.printSettingsIntent()) }) {
-                            Text(text = stringResource(R.string.action_open_print_settings))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.settings_print_service_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
+                                Text(
+                                    text =
+                                        stringResource(
+                                            when (printServiceState) {
+                                                PrintServiceState.ENABLED -> R.string.settings_print_service_enabled
+                                                PrintServiceState.DISABLED -> R.string.settings_print_service_disabled
+                                                PrintServiceState.UNKNOWN -> R.string.settings_print_service_unknown
+                                            },
+                                        ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    runCatching { context.startActivity(viewModel.printSettingsIntent()) }
+                                },
+                            ) {
+                                Text(text = stringResource(R.string.action_open_print_settings))
+                            }
+                            OutlinedButton(onClick = onOpenSetupWizard) {
+                                Text(text = stringResource(R.string.action_run_setup_wizard))
+                            }
                         }
 
                         Row(
@@ -334,13 +390,33 @@ fun SettingsScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            if (!areNotificationsEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            if (!areNotificationsEnabled) {
+                                val openSettingsInstead =
+                                    Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                                        isNotificationsPermanentlyDenied
                                 TextButton(
                                     onClick = {
-                                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                        if (openSettingsInstead) {
+                                            runCatching {
+                                                context.startActivity(viewModel.notificationSettingsIntent())
+                                            }
+                                        } else {
+                                            notificationPermissionLauncher.launch(
+                                                Manifest.permission.POST_NOTIFICATIONS,
+                                            )
+                                        }
                                     },
                                 ) {
-                                    Text(text = stringResource(R.string.action_grant_permission))
+                                    Text(
+                                        text =
+                                            stringResource(
+                                                if (openSettingsInstead) {
+                                                    R.string.action_open_settings
+                                                } else {
+                                                    R.string.action_grant_permission
+                                                },
+                                            ),
+                                    )
                                 }
                             }
                         }
@@ -369,7 +445,11 @@ fun SettingsScreen(
                                 )
                             }
                             if (!canDrawOverlays) {
-                                TextButton(onClick = { context.startActivity(viewModel.overlayPermissionIntent()) }) {
+                                TextButton(
+                                    onClick = {
+                                        runCatching { context.startActivity(viewModel.overlayPermissionIntent()) }
+                                    },
+                                ) {
                                     Text(text = stringResource(R.string.action_enable))
                                 }
                             }

@@ -65,7 +65,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
-            resValue("string", "app_name", "PrePrint (Debug)")
+            resValue("string", "app_name", "ToScale (Debug)")
             buildConfigField("boolean", "IS_DEBUG_BUILD", "true")
             signingConfig = signingConfigs.getByName("debug")
         }
@@ -74,7 +74,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             isDebuggable = false
-            resValue("string", "app_name", "PrePrint")
+            resValue("string", "app_name", "ToScale")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

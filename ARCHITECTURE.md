@@ -19,6 +19,7 @@ com.johnan.preprint
 │   ├── crop (CropScreen)
 │   ├── editor (EditorScreen, EditorViewModel, PaperCanvas)
 │   ├── navigation (NavRoutes, AppNavHost)
+│   ├── onboarding (OnboardingScreen, OnboardingViewModel)
 │   ├── settings (SettingsScreen, SettingsViewModel)
 │   └── theme (Color, Typography, AppTheme)
 ├── print (PrintRequest, PrintJobLauncher, PdfExportHelper)
@@ -36,7 +37,8 @@ com.johnan.preprint
 ## 4. Hybrid Entry Points
 1. **Direct App Launch**: Photo Picker (`ActivityResultContracts.PickVisualMedia`).
 2. **Share / View Intents**: `ACTION_SEND` and `ACTION_VIEW` for `image/*` MIME types routed through `MainActivity` (`launchMode="singleTop"`, handled in both `onCreate` and `onNewIntent`).
-3. **Virtual Print Service (`PrePrintService`)**: Registers **PrePrint Scaler** (`android.printservice.PrintService`). Incoming print jobs are written to an app-private PDF, optionally auto-launched when `SYSTEM_ALERT_WINDOW` is granted, or surfaced via a tap-to-open notification carrying `EXTRA_INCOMING_PDF_PATH`.
+3. **Virtual Print Service (`PrePrintService`)**: Registers the **ToScale** virtual printer (`android.printservice.PrintService`). Incoming print jobs are written to an app-private PDF, optionally auto-launched when `SYSTEM_ALERT_WINDOW` is granted, or surfaced via a tap-to-open notification carrying `EXTRA_INCOMING_PDF_PATH`.
+4. **First-Run Setup Wizard Gating**: On first launch, `AppNavHost` routes through `OnboardingScreen` to guide enabling the **ToScale** print service, Notifications, and optional Instant Auto-Launch while preserving any preloaded Share/View/Print media in the activity-scoped `EditorViewModel`. Users can replay the wizard anytime from `SettingsScreen`.
 
 ## 5. Image & PDF Pipeline
 - Source images and PDF pages are imported into session files via `MediaImporter` (`ImageDecoder` / `PdfRenderer`).
@@ -52,6 +54,7 @@ com.johnan.preprint
 - All user preferences persist in Jetpack DataStore Preferences and flow reactively through `PreferencesRepository.userSettingsFlow`.
 
 ## 7. CI/CD & Release Integration
-- Runs entirely on `ubuntu-latest` GitHub-hosted runners (`.github/workflows/ci.yml`, `build-debug.yml`, `release.yml`, `release-drafter.yml`).
-- Distributed via **GitHub Releases** only (`.github/workflows/release.yml` builds, signs, checksums, and attaches `PrePrint-<version>.apk` on published releases/pre-releases).
+- Runs entirely on `ubuntu-latest` GitHub-hosted runners (`.github/workflows/ci.yml`, `build-debug.yml`, `release.yml`, `release-drafter.yml`, `pages.yml`).
+- Distributed via **GitHub Releases** only (`.github/workflows/release.yml` builds, signs, checksums, and attaches `ToScale-<version>.apk` on published releases/pre-releases).
+- Static documentation site under `docs/` is deployed to GitHub Pages by `.github/workflows/pages.yml`.
 - `versionCode` (git commit count) and `versionName` (release tag or dev build suffix) are passed through `VERSION_CODE` / `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).

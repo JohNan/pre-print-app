@@ -18,6 +18,7 @@ import com.johnan.preprint.domain.model.UserSettings
 import com.johnan.preprint.domain.repository.PreferencesRepository
 import com.johnan.preprint.print.PdfExportHelper
 import com.johnan.preprint.print.PrintJobLauncher
+import com.johnan.preprint.service.PrintServiceState
 import com.johnan.preprint.service.PrintServiceStatusHelper
 import io.mockk.every
 import io.mockk.mockk
@@ -56,6 +57,7 @@ class EditorViewModelTest {
         val pdfExportHelper = mockk<PdfExportHelper>(relaxed = true)
         val statusHelper =
             mockk<PrintServiceStatusHelper> {
+                every { getPrintServiceState() } returns PrintServiceState.ENABLED
                 every { canDrawOverlays() } returns false
                 every { areNotificationsEnabled() } returns true
                 every { createPrintSettingsIntent() } returns Intent("android.settings.ACTION_PRINT_SETTINGS")
@@ -257,6 +259,10 @@ class EditorViewModelTest {
 
         override suspend fun setAutoTrimIncomingPdf(enabled: Boolean) {
             userSettings.value = userSettings.value.copy(autoTrimIncomingPdf = enabled)
+        }
+
+        override suspend fun setOnboardingCompleted(completed: Boolean) {
+            userSettings.value = userSettings.value.copy(hasCompletedOnboarding = completed)
         }
     }
 

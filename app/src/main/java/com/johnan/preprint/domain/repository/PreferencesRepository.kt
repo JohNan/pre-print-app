@@ -30,4 +30,6 @@ interface PreferencesRepository {
     suspend fun setOutputDpi(outputDpi: OutputDpi)
 
     suspend fun setAutoTrimIncomingPdf(enabled: Boolean)
+
+    suspend fun setOnboardingCompleted(completed: Boolean)
 }
