@@ -52,6 +52,15 @@
   --good-stage-light: #EEF2FF;
   --good-stage-dark: #161A33;
 
+  --sponsor-bg-light: #FDF2F8;
+  --sponsor-bg-dark: #35152A;
+
+  --sponsor-fg-light: #9D174D;
+  --sponsor-fg-dark: #FBCFE8;
+
+  --sponsor-border-light: #FBCFE8;
+  --sponsor-border-dark: #831843;
+
   /* Active Semantic Tokens — Light defaults (fallback) */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
@@ -68,6 +77,9 @@
   --header-bg: var(--header-bg-light);
   --bad-stage: var(--bad-stage-light);
   --good-stage: var(--good-stage-light);
+  --sponsor-bg: var(--sponsor-bg-light);
+  --sponsor-fg: var(--sponsor-fg-light);
+  --sponsor-border: var(--sponsor-border-light);
 
   /* Layout & Type */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -100,6 +112,9 @@
     --header-bg: var(--header-bg-dark);
     --bad-stage: var(--bad-stage-dark);
     --good-stage: var(--good-stage-dark);
+    --sponsor-bg: var(--sponsor-bg-dark);
+    --sponsor-fg: var(--sponsor-fg-dark);
+    --sponsor-border: var(--sponsor-border-dark);
   }
 }
 
@@ -121,6 +136,9 @@
     --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
     --bad-stage: light-dark(var(--bad-stage-light), var(--bad-stage-dark));
     --good-stage: light-dark(var(--good-stage-light), var(--good-stage-dark));
+    --sponsor-bg: light-dark(var(--sponsor-bg-light), var(--sponsor-bg-dark));
+    --sponsor-fg: light-dark(var(--sponsor-fg-light), var(--sponsor-fg-dark));
+    --sponsor-border: light-dark(var(--sponsor-border-light), var(--sponsor-border-dark));
   }
 }
 
@@ -364,6 +382,17 @@ code {
 .btn-secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.btn-sponsor {
+  background-color: var(--sponsor-bg);
+  color: var(--sponsor-fg);
+  border-color: var(--sponsor-border);
+}
+
+.btn-sponsor:hover {
+  color: var(--sponsor-fg);
+  filter: brightness(0.96);
 }
 
 .hero-meta {
@@ -798,6 +827,35 @@ code {
 
 .accordion-content p {
   margin: 0;
+}
+
+/* Support Banner */
+.support-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 1.75rem;
+  padding: 1.6rem 1.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.support-banner > div {
+  flex: 1 1 320px;
+}
+
+.support-banner h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  letter-spacing: -0.02em;
+}
+
+.support-banner p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
 /* Footer */

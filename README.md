@@ -4,12 +4,12 @@
 
 Android's built-in print dialog gives you zero control over physical print size or placement—small photos get blown up, clipped, or dropped at mystery scale, and giant PDF margins stay right where they are. **ToScale** fixes that: share an image, pick a photo, or print through the **ToScale** virtual printer to crop, scale, and place content at exact physical dimensions (`mm`, `cm`, or `in`) before ink hits paper or you export a print-ready PDF.
 
-- **[Documentation & User Guide](https://johnan.github.io/pre-print-app/)**
-- **[Download Latest Release APK](https://github.com/JohNan/pre-print-app/releases/latest)**
+- **[Website & User Guide](https://johnan.github.io/toscale/)**
+- **[Download Latest Release APK](https://github.com/JohNan/toscale/releases/latest)**
 
 ## Features
 - **First-Run Setup Wizard**: Guides you through enabling the **ToScale** print service, granting Notifications (Android 13+), and enabling optional Instant Auto-Launch—replayable anytime from Settings.
-- **Exact Physical Layout**: Canonical millimetre coordinate engine (`:preprint-core`) supporting 7 paper sizes, Portrait/Landscape orientation, custom safe margins, and 300/600 DPI output.
+- **Exact Physical Layout**: Canonical millimetre coordinate engine (`:toscale-core`) supporting 7 paper sizes, Portrait/Landscape orientation, custom safe margins, and 300/600 DPI output.
 - **Interactive Paper Canvas**: Elevated aspect-accurate sheet preview with 1-finger drag, 2-finger pinch zoom, magnetic snap guides with haptic feedback, dashed safe-margin overlays, and live physical dimension readouts.
 - **Numeric Controls & Alignment**: Scale slider, exact `W`, `H`, `%`, `X`, and `Y` inputs, `Fit Safe` / `Fit Page`, 90° rotation, and 3×3 alignment grid.
 - **Crop & Rotate Editor**: Draggable corner handles and crop interior, rule-of-thirds overlay, and preset aspect ratios (`Free`, `1:1`, `4:3`, `3:2`, `16:9`, `ISO 1:√2`, `ISO √2:1`).
@@ -26,10 +26,13 @@ Android's built-in print dialog gives you zero control over physical print size 
 - **Quality & Testing**: `ktlint` `14.2.0`, JUnit 4, MockK, Turbine, Robolectric, Roborazzi
 
 ## Modules
-- `:preprint-core` — Pure Kotlin JVM domain & layout geometry engine
+- `:toscale-core` — Pure Kotlin JVM domain & layout geometry engine
 - `:app` — Android Compose UI, media import, PDF/print pipeline, and virtual print service
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for package structure and design details.
+
+## Support Development
+If ToScale saves your ink cartridge from another surprise poster, you can support ongoing open-source development via [GitHub Sponsors](https://github.com/sponsors/JohNan).
 
 ## Quick Start
 Verify locally with `mise`:
@@ -42,6 +45,6 @@ mise run verify
 ## `mise` Tasks
 - `mise run fmt` — Run `ktlintFormat`
 - `mise run lint` — Run `ktlintCheck`
-- `mise run test` — Run `:preprint-core:test` and `:app:testDebugUnitTest`
+- `mise run test` — Run `:toscale-core:test` and `:app:testDebugUnitTest`
 - `mise run build` — Assemble debug APK
 - `mise run verify` — Run `ktlintCheck`, unit tests, and `assembleDebug`

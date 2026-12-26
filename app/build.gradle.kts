@@ -19,12 +19,12 @@ kotlin {
 }
 
 android {
-    namespace = "com.johnan.preprint"
+    namespace = "com.johnan.toscale"
     compileSdk = 37
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "com.johnan.preprint"
+        applicationId = "com.johnan.toscale"
         minSdk = 29
         targetSdk = 36
         versionCode = providers.environmentVariable("VERSION_CODE").orNull?.toIntOrNull() ?: 1
@@ -34,6 +34,7 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+        buildConfigField("boolean", "ALLOW_EXTERNAL_DONATIONS", "true")
     }
 
     signingConfigs {
@@ -117,7 +118,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":preprint-core"))
+    implementation(project(":toscale-core"))
 
     // Core Android
     implementation(libs.androidx.appcompat)

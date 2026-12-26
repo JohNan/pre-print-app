@@ -24,6 +24,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PrePrint"
-include(":preprint-core")
+rootProject.name = "ToScale"
+include(":toscale-core")
 include(":app")
