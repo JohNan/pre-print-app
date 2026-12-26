@@ -48,7 +48,7 @@ roborazzi = "1.79.0"
 # Firebase
 google-services = "4.6.0"
 firebase-crashlytics-plugin = "3.0.8"
-firebase-bom = "35.2.0"
+firebase-bom = "35.3.0"
 
 [libraries]
 # Core Android
