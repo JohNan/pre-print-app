@@ -42,7 +42,7 @@ android {
         // so an explicit path fails validateSigningDebug on clean CI runners.
 
         create("release") {
-            val keystorePath = System.getenv("KEYSTORE_PATH")
+            val keystorePath = System.getenv("KEYSTORE_PATH")?.ifBlank { null }
             val keystoreFile =
                 if (keystorePath != null) {
                     file(keystorePath)
@@ -52,9 +52,9 @@ android {
 
             if (keystoreFile.exists()) {
                 storeFile = keystoreFile
-                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "android"
-                keyAlias = System.getenv("KEY_ALIAS") ?: "androiddebugkey"
-                keyPassword = System.getenv("KEY_PASSWORD") ?: "android"
+                storePassword = System.getenv("KEYSTORE_PASSWORD")?.ifBlank { null } ?: "android"
+                keyAlias = System.getenv("KEY_ALIAS")?.ifBlank { null } ?: "androiddebugkey"
+                keyPassword = System.getenv("KEY_PASSWORD")?.ifBlank { null } ?: "android"
             } else {
                 logger.warn("Release signing keystore not found at: ${keystoreFile.absolutePath}")
             }
