@@ -52,6 +52,15 @@
   --good-stage-light: #EEF2FF;
   --good-stage-dark: #161A33;
 
+  --sponsor-bg-light: #FDF2F8;
+  --sponsor-bg-dark: #35152A;
+
+  --sponsor-fg-light: #9D174D;
+  --sponsor-fg-dark: #FBCFE8;
+
+  --sponsor-border-light: #FBCFE8;
+  --sponsor-border-dark: #831843;
+
   /* Active Semantic Tokens — Light defaults (fallback) */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
@@ -68,6 +77,9 @@
   --header-bg: var(--header-bg-light);
   --bad-stage: var(--bad-stage-light);
   --good-stage: var(--good-stage-light);
+  --sponsor-bg: var(--sponsor-bg-light);
+  --sponsor-fg: var(--sponsor-fg-light);
+  --sponsor-border: var(--sponsor-border-light);
 
   /* Layout & Type */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -100,6 +112,9 @@
     --header-bg: var(--header-bg-dark);
     --bad-stage: var(--bad-stage-dark);
     --good-stage: var(--good-stage-dark);
+    --sponsor-bg: var(--sponsor-bg-dark);
+    --sponsor-fg: var(--sponsor-fg-dark);
+    --sponsor-border: var(--sponsor-border-dark);
   }
 }
 
@@ -121,6 +136,9 @@
     --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
     --bad-stage: light-dark(var(--bad-stage-light), var(--bad-stage-dark));
     --good-stage: light-dark(var(--good-stage-light), var(--good-stage-dark));
+    --sponsor-bg: light-dark(var(--sponsor-bg-light), var(--sponsor-bg-dark));
+    --sponsor-fg: light-dark(var(--sponsor-fg-light), var(--sponsor-fg-dark));
+    --sponsor-border: light-dark(var(--sponsor-border-light), var(--sponsor-border-dark));
   }
 }
 
@@ -366,6 +384,17 @@ code {
   color: var(--accent);
 }
 
+.btn-sponsor {
+  background-color: var(--sponsor-bg);
+  color: var(--sponsor-fg);
+  border-color: var(--sponsor-border);
+}
+
+.btn-sponsor:hover {
+  color: var(--sponsor-fg);
+  filter: brightness(0.96);
+}
+
 .hero-meta {
   margin: 1.15rem 0 0;
   font-size: 0.88rem;
@@ -578,6 +607,54 @@ code {
   background-color: var(--accent-soft);
   color: var(--text);
   border: 1px solid var(--accent-border);
+}
+
+/* Video Showcase */
+.showcase-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: #0B0E14;
+  box-shadow: 0 22px 48px -22px var(--shadow);
+  aspect-ratio: 16 / 9;
+}
+
+.showcase-video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.showcase-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.chapter-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 550;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.chapter-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--text);
+}
+
+.chapter-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Feature Grid */
@@ -800,6 +877,35 @@ code {
   margin: 0;
 }
 
+/* Support Banner */
+.support-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 1.75rem;
+  padding: 1.6rem 1.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.support-banner > div {
+  flex: 1 1 320px;
+}
+
+.support-banner h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  letter-spacing: -0.02em;
+}
+
+.support-banner p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -842,6 +948,168 @@ code {
 .footer-links a:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+/* Subtle non-motion hover transitions */
+.compare-card,
+.card,
+.step-card,
+.workflow-card,
+.support-banner {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.compare-card:hover,
+.card:hover,
+.step-card:hover,
+.workflow-card:hover,
+.support-banner:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 14px 30px -18px var(--shadow);
+}
+
+/* ==========================================================================
+   Minimalistic Animations (opt-in under prefers-reduced-motion: no-preference)
+   Follows modern-web-guidance motion & scroll-entry-exit-effects guides.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hero-stage-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes hero-snap-scale {
+    from {
+      opacity: 0.4;
+      translate: 18% 22%;
+      scale: 1.45;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes guide-flash {
+    0% {
+      opacity: 0;
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes pill-pop {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+      scale: 0.94;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  .hero-copy {
+    animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-paper-stage {
+    animation: hero-stage-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  .hero-placed-photo {
+    transform-origin: top left;
+    animation: hero-snap-scale 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-sheet:hover .hero-placed-photo {
+    scale: 1.03;
+  }
+
+  .hero-snap-v,
+  .hero-snap-h {
+    animation: guide-flash 0.9s ease 0.25s both;
+  }
+
+  .hero-dim-pill {
+    animation: pill-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+  }
+
+  .compare-card,
+  .card,
+  .step-card,
+  .workflow-card,
+  .support-banner {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      translate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .compare-card:hover,
+  .card:hover,
+  .step-card:hover,
+  .workflow-card:hover,
+  .support-banner:hover {
+    translate: 0 -2px;
+  }
+
+  .card-icon {
+    transition: scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card:hover .card-icon {
+    scale: 1.06;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        translate: 0 18px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .showcase-frame,
+    .compare-card,
+    .card,
+    .step-card,
+    .workflow-card,
+    .support-banner {
+      animation: reveal-up auto linear backwards;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
 /* Responsive Breakpoints */

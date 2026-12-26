@@ -70,7 +70,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Unit Tests
-        run: ./gradlew :preprint-core:test :app:testDebugUnitTest --no-daemon --parallel
+        run: ./gradlew :toscale-core:test :app:testDebugUnitTest --no-daemon --parallel
 
       - name: Build Release APK
         env:

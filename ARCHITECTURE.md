@@ -1,12 +1,12 @@
 # Technical Architecture
 
 ## 1. Module Layout
-- `:preprint-core` — Pure Kotlin JVM module (`kotlin-jvm`, `kotlinx-serialization-json`, `kotlinx-coroutines-core`). Houses canonical millimetre geometry, paper definitions, cropping/rotation transforms, snapping, margin validation, and layout calculation logic with zero Android framework dependencies.
+- `:toscale-core` — Pure Kotlin JVM module (`kotlin-jvm`, `kotlinx-serialization-json`, `kotlinx-coroutines-core`). Houses canonical millimetre geometry, paper definitions, cropping/rotation transforms, snapping, margin validation, and layout calculation logic with zero Android framework dependencies.
 - `:app` — Android application module (`minSdk = 29`, `targetSdk = 36`, `compileSdk = 37`) following Clean Architecture + MVVM / Unidirectional Data Flow (UDF) with Jetpack Compose Material 3 and Koin DI.
 
 ## 2. Package Structure (`:app`)
 ```text
-com.johnan.preprint
+com.johnan.toscale
 ├── data
 │   ├── media (MediaImporter, LoadedMedia, PDF page rendering & auto-trim detection)
 │   ├── preferences (DataStore Preferences)
@@ -23,10 +23,10 @@ com.johnan.preprint
 │   ├── settings (SettingsScreen, SettingsViewModel)
 │   └── theme (Color, Typography, AppTheme)
 ├── print (PrintRequest, PrintJobLauncher, PdfExportHelper)
-└── service (PrePrintService, PrintServiceStatusHelper)
+└── service (ToScalePrintService, PrintServiceStatusHelper)
 ```
 
-## 3. Canonical Coordinate Model (`:preprint-core`)
+## 3. Canonical Coordinate Model (`:toscale-core`)
 - All physical layout calculations operate strictly in **millimetres (`mm`)**, independent of screen density or bitmap resolution.
 - `PaperSize` + `PaperOrientation` resolve to a canonical `SizeMm` sheet.
 - `ImageTransform` stores rotation (90° steps) and normalized crop bounds (`NormalizedCropRect` in `0f..1f`).
@@ -37,7 +37,7 @@ com.johnan.preprint
 ## 4. Hybrid Entry Points
 1. **Direct App Launch**: Photo Picker (`ActivityResultContracts.PickVisualMedia`).
 2. **Share / View Intents**: `ACTION_SEND` and `ACTION_VIEW` for `image/*` MIME types routed through `MainActivity` (`launchMode="singleTop"`, handled in both `onCreate` and `onNewIntent`).
-3. **Virtual Print Service (`PrePrintService`)**: Registers the **ToScale** virtual printer (`android.printservice.PrintService`). Incoming print jobs are written to an app-private PDF, optionally auto-launched when `SYSTEM_ALERT_WINDOW` is granted, or surfaced via a tap-to-open notification carrying `EXTRA_INCOMING_PDF_PATH`.
+3. **Virtual Print Service (`ToScalePrintService`)**: Registers the **ToScale** virtual printer (`android.printservice.PrintService`). Incoming print jobs are written to an app-private PDF, optionally auto-launched when `SYSTEM_ALERT_WINDOW` is granted, or surfaced via a tap-to-open notification carrying `EXTRA_INCOMING_PDF_PATH`.
 4. **First-Run Setup Wizard Gating**: On first launch, `AppNavHost` routes through `OnboardingScreen` to guide enabling the **ToScale** print service, Notifications, and optional Instant Auto-Launch while preserving any preloaded Share/View/Print media in the activity-scoped `EditorViewModel`. Users can replay the wizard anytime from `SettingsScreen`.
 
 ## 5. Image & PDF Pipeline
@@ -57,4 +57,6 @@ com.johnan.preprint
 - Runs entirely on `ubuntu-latest` GitHub-hosted runners (`.github/workflows/ci.yml`, `build-debug.yml`, `release.yml`, `release-drafter.yml`, `pages.yml`).
 - Distributed via **GitHub Releases** only (`.github/workflows/release.yml` builds, signs, checksums, and attaches `ToScale-<version>.apk` on published releases/pre-releases).
 - Static documentation site under `docs/` is deployed to GitHub Pages by `.github/workflows/pages.yml`.
+- GitHub Sponsors support is configured via `.github/FUNDING.yml` and gated in-app by `BuildConfig.ALLOW_EXTERNAL_DONATIONS` (`true`).
+- `main` branch protection requires pull requests and the `Quality Gate` CI status check (with `pull_request` `paths-ignore` removed in `.github/workflows/ci.yml` so docs PRs never hang), blocking force-pushes and branch deletion.
 - `versionCode` (git commit count) and `versionName` (release tag or dev build suffix) are passed through `VERSION_CODE` / `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).
