@@ -539,6 +539,10 @@ code {
   color: var(--text-muted);
 }
 
+.section-header .section-subcopy {
+  margin-top: 0.85rem;
+}
+
 /* Comparison Grid */
 .comparison-grid {
   display: grid;
