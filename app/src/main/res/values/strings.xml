@@ -1,28 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="brand_name">AndroidAppTemplate</string>
+    <string name="brand_name">PrePrint</string>
 
-    <!-- Navigation & Actions -->
+    <!-- Virtual Print Service & Notifications -->
+    <string name="print_service_label">PrePrint Scaler</string>
+    <string name="print_service_printer_name">PrePrint Scaler</string>
+    <string name="print_service_printer_description">Scale &amp; position images before printing</string>
+    <string name="notification_channel_incoming_jobs">Incoming Print Jobs</string>
+    <string name="notification_incoming_job_title">Ready to scale &amp; print</string>
+    <string name="notification_incoming_job_text">Tap to scale and position your document before printing</string>
+
+    <!-- Common Actions -->
     <string name="action_settings">Settings</string>
     <string name="action_back">Back</string>
-    <string name="action_add_item">Add item</string>
-    <string name="action_delete">Delete</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_open_print_settings">Open Print Settings</string>
+    <string name="action_grant_permission">Grant</string>
+    <string name="action_enable">Enable</string>
 
-    <!-- Home -->
-    <string name="home_empty_title">No items yet</string>
-    <string name="home_empty_subtitle">Tap the + button to create your first sample item.</string>
-    <string name="home_new_item_title">New Item</string>
-    <string name="home_new_item_label">Title</string>
-    <string name="action_create">Create</string>
-    <string name="action_cancel">Cancel</string>
+    <!-- Editor -->
+    <string name="editor_pick_image">Pick Image</string>
+    <string name="editor_crop">Crop</string>
+    <string name="editor_export_pdf">Export PDF</string>
+    <string name="editor_share_pdf">Share PDF</string>
+    <string name="editor_save_pdf">Save PDF</string>
+    <string name="editor_print">Print</string>
+    <string name="editor_printing">Preparing Print…</string>
+    <string name="editor_empty_title">Ready to print precisely</string>
+    <string name="editor_empty_subtitle">Pick an image or share one from any app to scale and position it accurately on paper.</string>
+    <string name="editor_empty_share_hint">Tip: Share images directly to PrePrint or print via the PrePrint Scaler virtual printer.</string>
+    <string name="editor_printer_card_title">Virtual Printer</string>
+    <string name="editor_printer_status_notifications_on">Notifications enabled</string>
+    <string name="editor_printer_status_notifications_off">Notifications disabled — enable for print alerts</string>
+    <string name="editor_printer_status_overlay_on">Instant auto-launch enabled</string>
+    <string name="editor_printer_status_overlay_off">Instant auto-launch off (uses notification)</string>
+    <string name="editor_pdf_page_format">Page %1$d of %2$d</string>
+    <string name="editor_pdf_prev_page">Previous page</string>
+    <string name="editor_pdf_next_page">Next page</string>
+    <string name="editor_auto_trim_margins">Auto-trim margins</string>
+    <string name="editor_margin_warning_edge">Image extends past the paper edge and will be clipped when printed.</string>
+    <string name="editor_margin_warning_safe">Image extends into the safe margin and may be clipped by some printers.</string>
+    <string name="editor_dimension_pill_format">%1$s × %2$s %3$s · %4$d%%</string>
+    <string name="editor_tab_size">Size</string>
+    <string name="editor_tab_position">Position</string>
+    <string name="editor_tab_paper">Paper</string>
+    <string name="editor_scale_label">Scale</string>
+    <string name="editor_width_label">Width (%1$s)</string>
+    <string name="editor_height_label">Height (%1$s)</string>
+    <string name="editor_percent_label">Scale (%)</string>
+    <string name="editor_fit_safe">Fit Safe</string>
+    <string name="editor_fit_page">Fit Page</string>
+    <string name="editor_rotate_90">Rotate 90°</string>
+    <string name="editor_x_label">X (%1$s)</string>
+    <string name="editor_y_label">Y (%1$s)</string>
+    <string name="editor_align_label">Align</string>
+    <string name="editor_align_top_left">Align top left</string>
+    <string name="editor_align_top_center">Align top center</string>
+    <string name="editor_align_top_right">Align top right</string>
+    <string name="editor_align_center_left">Align center left</string>
+    <string name="editor_align_center">Align center</string>
+    <string name="editor_align_center_right">Align center right</string>
+    <string name="editor_align_bottom_left">Align bottom left</string>
+    <string name="editor_align_bottom_center">Align bottom center</string>
+    <string name="editor_align_bottom_right">Align bottom right</string>
+    <string name="editor_paper_size_label">Paper Size</string>
+    <string name="editor_orientation_label">Orientation</string>
+    <string name="editor_orientation_portrait">Portrait</string>
+    <string name="editor_orientation_landscape">Landscape</string>
+    <string name="editor_unit_label">Units</string>
+    <string name="editor_safe_margin_label">Safe Margin: %1$s mm</string>
+    <string name="editor_dpi_label">Output Quality</string>
+    <string name="editor_dpi_format">%1$d DPI</string>
+    <string name="editor_share_pdf_chooser">Share PDF</string>
+    <string name="editor_default_export_filename">preprint-output.pdf</string>
+    <string name="editor_canvas_description">Print layout preview canvas</string>
+    <string name="editor_loading">Loading…</string>
+
+    <!-- Crop -->
+    <string name="crop_title">Crop &amp; Rotate</string>
+    <string name="crop_ratio_free">Free</string>
+    <string name="crop_ratio_1_1">1:1</string>
+    <string name="crop_ratio_4_3">4:3</string>
+    <string name="crop_ratio_3_2">3:2</string>
+    <string name="crop_ratio_16_9">16:9</string>
+    <string name="crop_ratio_iso_portrait">ISO 1:√2</string>
+    <string name="crop_ratio_iso_landscape">ISO √2:1</string>
+    <string name="crop_canvas_description">Interactive crop area</string>
+    <string name="crop_load_failed">Could not load image for cropping</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_theme_label">Theme</string>
-    <string name="settings_theme_system">System Default</string>
+    <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color_title">Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper colors (Material You)</string>
+    <string name="settings_section_defaults">Print Defaults</string>
+    <string name="settings_default_paper_size">Default Paper Size</string>
+    <string name="settings_default_orientation">Default Orientation</string>
+    <string name="settings_default_unit">Measurement Unit</string>
+    <string name="settings_default_safe_margin">Default Safe Margin: %1$s mm</string>
+    <string name="settings_default_dpi">Default Output Quality</string>
+    <string name="settings_auto_trim_title">Auto-trim incoming PDFs</string>
+    <string name="settings_auto_trim_desc">Automatically trim surrounding white margins when printing via PrePrint Scaler</string>
+    <string name="settings_section_virtual_printer">Virtual Printer</string>
+    <string name="settings_printer_help_desc">Enable &quot;PrePrint Scaler&quot; in Android Print Settings to intercept and scale print jobs from any app.</string>
+    <string name="settings_notifications_title">Print Job Notifications</string>
+    <string name="settings_notifications_enabled">Allowed — shows tap-to-scale alerts</string>
+    <string name="settings_notifications_disabled">Required on Android 13+ for incoming print job alerts</string>
+    <string name="settings_overlay_title">Instant Auto-Launch</string>
+    <string name="settings_overlay_enabled">Allowed — opens PrePrint directly when printing</string>
+    <string name="settings_overlay_disabled">Optional — allows PrePrint to open immediately from the print service</string>
     <string name="settings_section_updates">Updates &amp; Version</string>
     <string name="settings_app_updates_title">App Updates</string>
     <string name="settings_app_updates_desc_idle">Check Google Play for new releases</string>
@@ -35,12 +126,4 @@
     <string name="settings_app_updates_check_action">Check</string>
     <string name="settings_app_updates_restart_action">Restart</string>
     <string name="settings_version_format">Version %1$s (%2$d)</string>
-
-    <!-- In-App Updates Banner -->
-    <string name="update_available_banner_title">Update Available</string>
-    <string name="update_available_banner_desc">A new version is ready to download.</string>
-    <string name="update_available_action">Update</string>
-    <string name="update_downloaded_banner_title">Update Ready to Install</string>
-    <string name="update_downloaded_banner_desc">Restart the app to complete the update.</string>
-    <string name="update_restart_action">Restart</string>
 </resources>

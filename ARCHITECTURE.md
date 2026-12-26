@@ -1,33 +1,56 @@
 # Technical Architecture
 
 ## 1. Module Layout
-- `:core` — Pure Kotlin JVM module (`kotlin-jvm`, `kotlinx-serialization-json`, `kotlinx-coroutines-core`). Houses pure domain/computation logic with zero Android framework dependencies.
-- `:app` — Android application module following Clean Architecture + MVVM / Unidirectional Data Flow (UDF).
+- `:preprint-core` — Pure Kotlin JVM module (`kotlin-jvm`, `kotlinx-serialization-json`, `kotlinx-coroutines-core`). Houses canonical millimetre geometry, paper definitions, cropping/rotation transforms, snapping, margin validation, and layout calculation logic with zero Android framework dependencies.
+- `:app` — Android application module (`minSdk = 29`, `targetSdk = 36`, `compileSdk = 37`) following Clean Architecture + MVVM / Unidirectional Data Flow (UDF) with Jetpack Compose Material 3 and Koin DI.
 
 ## 2. Package Structure (`:app`)
 ```text
-com.johnan.template
+com.johnan.preprint
 ├── data
-│   ├── local (Room Database, Entities, DAOs)
+│   ├── media (MediaImporter, LoadedMedia, PDF page rendering & auto-trim detection)
 │   ├── preferences (DataStore Preferences)
-│   └── repository (Repository implementations)
-├── di (Koin modules)
+│   └── repository (PreferencesRepositoryImpl)
+├── di (Koin appModule)
 ├── domain
-│   ├── model (Domain models)
-│   └── repository (Repository interfaces)
+│   ├── model (AppThemeMode, UserSettings)
+│   └── repository (PreferencesRepository)
 ├── presentation
-│   ├── home (HomeScreen, HomeViewModel, HomeUiState)
+│   ├── crop (CropScreen)
+│   ├── editor (EditorScreen, EditorViewModel, PaperCanvas)
 │   ├── navigation (NavRoutes, AppNavHost)
 │   ├── settings (SettingsScreen, SettingsViewModel)
 │   └── theme (Color, Typography, AppTheme)
-└── service (PlayInAppUpdateCoordinator / InAppUpdateController)
+├── print (PrintRequest, PrintJobLauncher, PdfExportHelper)
+└── service (PrePrintService, PrintServiceStatusHelper, InAppUpdateController)
 ```
 
-## 3. Room Schema & Migration Policy
-- Schema export is enabled via `androidx.room` Gradle plugin (`app/schemas/`).
-- `minSdk = 33` ships SQLite 3.32. Never use `ALTER TABLE ... DROP COLUMN` (requires SQLite 3.35+); use the table-rebuild pattern (`CREATE TABLE ..._new`, `INSERT INTO ... SELECT`, `DROP TABLE`, `ALTER TABLE ... RENAME`) for column removals in production migrations.
-- Add Robolectric migration tests whenever incrementing the Room database version.
+## 3. Canonical Coordinate Model (`:preprint-core`)
+- All physical layout calculations operate strictly in **millimetres (`mm`)**, independent of screen density or bitmap resolution.
+- `PaperSize` + `PaperOrientation` resolve to a canonical `SizeMm` sheet.
+- `ImageTransform` stores rotation (90° steps) and normalized crop bounds (`NormalizedCropRect` in `0f..1f`).
+- `PlacementState` represents the placed image bounds (`xMm`, `yMm`, `widthMm`, `heightMm`) on the paper sheet.
+- `LayoutEngine` provides aspect-preserving fit/scale, 9-point `AlignmentAnchor` alignment, safe-margin validation (`MarginStatus`), drag snapping (`DragSnapResult` / `SnapGuide`), and dimension preservation when changing paper media (`adaptForPrintMediaChange`).
+- Display conversion to `mm`, `cm`, or `in` (`MeasurementUnit`) happens solely at the UI boundary.
 
-## 4. CI/CD & Release Integration
-- Uses `JohNan/android-workflows@v1` for `build-debug`, `android-release`, `android-pre-release`, `release-drafter`, and `publish-store-listings`.
-- `versionCode` and `versionName` are injected from `VERSION_CODE` and `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).
+## 4. Hybrid Entry Points
+1. **Direct App Launch**: Photo Picker (`ActivityResultContracts.PickVisualMedia`).
+2. **Share / View Intents**: `ACTION_SEND` and `ACTION_VIEW` for `image/*` MIME types routed through `MainActivity` (`launchMode="singleTop"`, handled in both `onCreate` and `onNewIntent`).
+3. **Virtual Print Service (`PrePrintService`)**: Registers **PrePrint Scaler** (`android.printservice.PrintService`). Incoming print jobs are written to an app-private PDF, optionally auto-launched when `SYSTEM_ALERT_WINDOW` is granted, or surfaced via a tap-to-open notification carrying `EXTRA_INCOMING_PDF_PATH`.
+
+## 5. Image & PDF Pipeline
+- Source images and PDF pages are imported into session files via `MediaImporter` (`ImageDecoder` / `PdfRenderer`).
+- Multi-page PDFs expose page selection and optional white-margin auto-trim crop detection.
+- Previews are decoded at bounded resolution for responsive Compose `Canvas` rendering while preserving exact physical placement geometry.
+- Print and export (`PrintJobLauncher` / `PdfExportHelper`) render transformed images onto a `PdfDocument` sized in PostScript points (`1 in = 72 pt = 25.4 mm`) at the selected `OutputDpi` (`300` or `600 DPI`).
+- Exported PDFs can be shared via `FileProvider` (`ACTION_SEND`, `application/pdf`) or saved via `ActivityResultContracts.CreateDocument("application/pdf")`.
+
+## 6. UI, Edge-to-Edge & State Management
+- Compose screens use Material 3 with optional dynamic color (Android 12+ / API 31+, enabled by default) and `AppThemeMode` (`SYSTEM`, `LIGHT`, `DARK`).
+- `MainActivity` calls `enableEdgeToEdge()` and disables navigation bar contrast enforcement on API 29+.
+- `Scaffold` inner padding is consumed via `consumeWindowInsets(innerPadding)` and the editor's numeric input panel applies `imePadding()` directly without double-applying insets.
+- All user preferences persist in Jetpack DataStore Preferences and flow reactively through `PreferencesRepository.userSettingsFlow`.
+
+## 7. CI/CD & Release Integration
+- Uses `JohNan/android-workflows@v1` for debug builds, releases, pre-releases, release drafting, and Play Store listings.
+- `versionCode` and `versionName` are read from `VERSION_CODE` and `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).

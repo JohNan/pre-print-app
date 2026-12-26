@@ -36,7 +36,7 @@ jobs:
       contents: write
     uses: JohNan/android-workflows/.github/workflows/android-pre-release.yml@v1
     with:
-      package_name: com.johnan.template
+      package_name: com.johnan.preprint
       track: ${{ inputs.track }}
       update_priority: ${{ inputs.update_priority }}
       version_name: ${{ inputs.version_name }}

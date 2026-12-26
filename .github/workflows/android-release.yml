@@ -11,7 +11,7 @@ jobs:
       contents: write
     uses: JohNan/android-workflows/.github/workflows/android-release.yml@v1
     with:
-      package_name: com.johnan.template
+      package_name: com.johnan.preprint
       locales: 'en-US'
       sync_pricing: false
     secrets: inherit

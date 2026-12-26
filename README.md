@@ -1,36 +1,41 @@
-# AndroidAppTemplate
+# PrePrint
 
-Clean Architecture Android bootstrap template modeled on `JohNan`'s production Compose apps.
+Precision print scaling, cropping, and positioning utility for Android. Share an image, pick a photo, or print through the **PrePrint Scaler** virtual printer to place content at exact physical dimensions (`mm`, `cm`, or `in`) before sending it to a real printer or exporting a print-ready PDF.
+
+## Features
+- **Exact Physical Layout**: Canonical millimetre coordinate engine (`:preprint-core`) supporting 7 paper sizes, Portrait/Landscape orientation, custom safe margins, and 300/600 DPI output.
+- **Interactive Paper Canvas**: Elevated aspect-accurate sheet preview with 1-finger drag, 2-finger pinch zoom, magnetic snap guides with haptic feedback, dashed safe-margin overlays, and live physical dimension readouts.
+- **Numeric Controls & Alignment**: Scale slider, exact `W`, `H`, `%`, `X`, and `Y` inputs, `Fit Safe` / `Fit Page`, 90° rotation, and 3×3 alignment grid.
+- **Crop & Rotate Editor**: Draggable corner handles and crop interior, rule-of-thirds overlay, and preset aspect ratios (`Free`, `1:1`, `4:3`, `3:2`, `16:9`, `ISO 1:√2`, `ISO √2:1`).
+- **Virtual Print Service**: Intercept print jobs from any app via **PrePrint Scaler**, step through multi-page PDFs, and optionally auto-trim surrounding white margins.
+- **PDF Export & Share**: Save print-ready PDFs via Storage Access Framework or share directly via `FileProvider`.
+- **Material 3 UI**: Edge-to-edge layout with System/Light/Dark theme modes and Material You dynamic color support.
 
 ## Stack
-- **Build & Tooling**: AGP 9.5.1 (built-in Kotlin), Kotlin 2.4.21, KSP 2.3.13, Gradle 9.9.1, Java 21, `compileSdk = 37`, `targetSdk = 36`, `minSdk = 33`
-- **UI**: Jetpack Compose BOM `2026.09.00`, Material 3, Navigation Compose `2.10.2`
+- **Build & Tooling**: AGP 9.5.3 (built-in Kotlin), Kotlin 2.4.21, Gradle, Java 21, `compileSdk = 37`, `targetSdk = 36`, `minSdk = 29`
+- **UI**: Jetpack Compose BOM `2026.11.01`, Material 3, Navigation Compose `2.10.2`
 - **DI**: Koin `4.2.2`
-- **Data**: Room `2.8.5` (schema export enabled), DataStore Preferences `1.3.0`, `kotlinx-serialization-json` `1.12.0`
-- **Updates & Telemetry**: Play In-App Updates (`app-update-ktx`), conditional Firebase Analytics & Crashlytics (applied when `app/google-services.json` exists)
-- **CI/CD & Quality**: `ktlint` `14.2.0`, `mise.toml`, `JohNan/android-workflows@v1`, Gradle Play Publisher, Dependabot, Roborazzi
+- **Data**: DataStore Preferences `1.3.0`, `kotlinx-serialization-json` `1.13.0`, Coroutines `1.11.0`
+- **Updates & Telemetry**: Play In-App Updates (`app-update-ktx`), conditional Firebase Analytics & Crashlytics (when `app/google-services.json` exists)
+- **Quality & Testing**: `ktlint` `14.2.0`, JUnit 4, MockK, Turbine, Robolectric, Roborazzi
+
+## Modules
+- `:preprint-core` — Pure Kotlin JVM domain & layout geometry engine
+- `:app` — Android Compose UI, media import, PDF/print pipeline, and virtual print service
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for package structure and design details.
 
 ## Quick Start
-
-1. Create a repo from this GitHub template (or copy its contents) and run:
-   ```bash
-   ./scripts/bootstrap.sh \
-     --app-name "MyApp" \
-     --package "com.johnan.myapp" \
-     --application-id "com.johnan.myapp" \
-     --core-module "my-core"
-   ```
-2. Remove `scripts/bootstrap.sh` once customized.
-3. Verify locally with `mise`:
-   ```bash
-   mise trust
-   mise run fmt
-   mise run verify
-   ```
+Verify locally with `mise`:
+```bash
+mise trust
+mise run fmt
+mise run verify
+```
 
 ## `mise` Tasks
 - `mise run fmt` — Run `ktlintFormat`
 - `mise run lint` — Run `ktlintCheck`
-- `mise run test` — Run `:core:test` and `:app:testDebugUnitTest`
+- `mise run test` — Run `:preprint-core:test` and `:app:testDebugUnitTest`
 - `mise run build` — Assemble debug APK
 - `mise run verify` — Run `ktlintCheck`, unit tests, and `assembleDebug`

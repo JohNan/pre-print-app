@@ -24,6 +24,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AndroidAppTemplate"
-include(":core")
+rootProject.name = "PrePrint"
+include(":preprint-core")
 include(":app")

@@ -22,8 +22,8 @@ jobs:
     with:
       include_tests: ${{ inputs.include_tests }}
       version_name: ${{ inputs.version_name }}
-      test_task: ':core:test :app:testDebugUnitTest'
-      artifact_prefix: template-debug
-      application_id: com.johnan.template.debug
-      app_display_name: 'AndroidAppTemplate (Debug)'
+      test_task: ':preprint-core:test :app:testDebugUnitTest'
+      artifact_prefix: preprint-debug
+      application_id: com.johnan.preprint.debug
+      app_display_name: 'PrePrint (Debug)'
     secrets: inherit

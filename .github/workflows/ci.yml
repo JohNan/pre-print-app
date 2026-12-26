@@ -96,7 +96,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Core and App Unit Tests
-        run: ./gradlew :core:test :app:testDebugUnitTest --no-daemon --parallel
+        run: ./gradlew :preprint-core:test :app:testDebugUnitTest --no-daemon --parallel
 
       - name: Upload test results
         uses: actions/upload-artifact@v7
