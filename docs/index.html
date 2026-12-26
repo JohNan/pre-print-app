@@ -184,7 +184,7 @@
           <p>A 15-second walkthrough from stretched Android print to exact millimetre layout.</p>
         </div>
 
-        <div class="showcase-frame">
+        <div class="showcase-frame" id="showcase-frame">
           <video
             id="showcase-video"
             class="showcase-video"
@@ -194,8 +194,12 @@
             width="1280"
             height="720"
             poster="assets/showcase-poster.png"
+            data-src-desktop="assets/toscale-showcase.mp4"
+            data-poster-desktop="assets/showcase-poster.png"
+            data-src-mobile="assets/toscale-showcase-mobile.mp4"
+            data-poster-mobile="assets/showcase-poster-mobile.png"
           >
-            <source src="assets/toscale-showcase.mp4" type="video/mp4">
+            <source id="showcase-source" src="assets/toscale-showcase.mp4" type="video/mp4">
             <track kind="captions" src="assets/showcase.vtt" srclang="en" label="English" default>
           </video>
         </div>
@@ -420,8 +424,41 @@
   </footer>
 
   <script>
+    const frame = document.getElementById("showcase-frame");
     const video = document.getElementById("showcase-video");
+    const source = document.getElementById("showcase-source");
     const buttons = Array.from(document.querySelectorAll(".chapter-btn"));
+    if (video && source && frame) {
+      const mobileQuery = window.matchMedia("(max-width: 640px)");
+      const applyVideoVariant = (isMobile) => {
+        const nextSrc = isMobile ? video.dataset.srcMobile : video.dataset.srcDesktop;
+        const nextPoster = isMobile ? video.dataset.posterMobile : video.dataset.posterDesktop;
+        frame.classList.toggle("is-portrait", isMobile);
+        video.width = isMobile ? 540 : 1280;
+        video.height = isMobile ? 960 : 720;
+        video.poster = nextPoster;
+        if (source.getAttribute("src") !== nextSrc) {
+          const savedTime = video.currentTime;
+          const wasPlaying = !video.paused && !video.ended;
+          source.setAttribute("src", nextSrc);
+          video.load();
+          video.addEventListener(
+            "loadedmetadata",
+            () => {
+              if (savedTime > 0 && savedTime < video.duration) {
+                video.currentTime = savedTime;
+              }
+              if (wasPlaying) video.play().catch(() => {});
+            },
+            { once: true },
+          );
+        }
+      };
+      applyVideoVariant(mobileQuery.matches);
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener("change", (e) => applyVideoVariant(e.matches));
+      }
+    }
     if (video && buttons.length) {
       const setActive = (current) => {
         buttons.forEach((btn) => btn.classList.toggle("is-active", btn === current));
