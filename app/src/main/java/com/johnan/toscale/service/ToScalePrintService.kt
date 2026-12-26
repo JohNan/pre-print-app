@@ -19,10 +19,10 @@ import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.johnan.toscale.MainActivity
 import com.johnan.toscale.R
 import com.johnan.toscale.core.OutputDpi
 import com.johnan.toscale.core.PaperSize
+import com.johnan.toscale.data.media.copyWithLimit
 import com.johnan.toscale.print.PrintJobLauncher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -67,7 +67,7 @@ class ToScalePrintService : PrintService() {
                     cleanExpiredJobs(incomingDir)
                     ParcelFileDescriptor.AutoCloseInputStream(documentData).use { input ->
                         BufferedOutputStream(FileOutputStream(outFile)).use { output ->
-                            input.copyTo(output)
+                            copyWithLimit(input, output, MAX_INCOMING_PDF_BYTES)
                         }
                     }
                     null
@@ -78,13 +78,13 @@ class ToScalePrintService : PrintService() {
 
             withContext(Dispatchers.Main) {
                 if (copyError != null) {
-                    printJob.fail(copyError.message ?: "Failed to save incoming print job")
+                    printJob.fail("Failed to save incoming print job")
                     return@withContext
                 }
                 printJob.complete()
 
                 val launchIntent =
-                    Intent(this@ToScalePrintService, MainActivity::class.java).apply {
+                    Intent(this@ToScalePrintService, IncomingPrintRouterActivity::class.java).apply {
                         putExtra(EXTRA_INCOMING_PDF_PATH, outFile.absolutePath)
                         addFlags(
                             Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -231,7 +231,9 @@ class ToScalePrintService : PrintService() {
         const val NOTIFICATION_CHANNEL_ID = "toscale_incoming_jobs"
         const val NOTIFICATION_ID = 4101
         const val EXTRA_INCOMING_PDF_PATH = "com.johnan.toscale.EXTRA_INCOMING_PDF_PATH"
+        const val EXTRA_INCOMING_JOB_TOKEN = "com.johnan.toscale.EXTRA_INCOMING_JOB_TOKEN"
         const val INCOMING_DIR_NAME = "incoming_print_jobs"
         private const val JOB_RETENTION_MILLIS = 24L * 60L * 60L * 1000L
+        private const val MAX_INCOMING_PDF_BYTES = 100L * 1024L * 1024L
     }
 }

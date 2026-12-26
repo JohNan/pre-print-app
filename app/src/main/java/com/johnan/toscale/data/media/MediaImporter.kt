@@ -1,5 +1,6 @@
 package com.johnan.toscale.data.media
 
+import android.content.ContentResolver
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -55,22 +56,38 @@ class AndroidMediaImporter(
         withContext(Dispatchers.IO) {
             var copiedFile: File? = null
             try {
-                cleanOldImageSessionFiles()
+                require(uri.scheme == ContentResolver.SCHEME_CONTENT) {
+                    "Only content:// URIs are supported"
+                }
+                val authority = uri.authority
+                require(
+                    !authority.isNullOrBlank() &&
+                        authority != context.packageName &&
+                        !authority.startsWith("${context.packageName}."),
+                ) {
+                    "Unsupported URI authority"
+                }
+
+                cleanOldSessionFiles()
                 val outFile = File(sessionsDir, "$IMAGE_FILE_PREFIX${UUID.randomUUID()}")
                 copiedFile = outFile
 
                 val inputStream =
                     context.contentResolver.openInputStream(uri)
-                        ?: throw IOException("Unable to open input stream for URI: $uri")
+                        ?: throw IOException("Unable to open input stream for URI")
                 inputStream.use { input ->
                     BufferedOutputStream(FileOutputStream(outFile)).use { output ->
-                        input.copyTo(output)
+                        copyWithLimit(input, output, MAX_IMPORT_IMAGE_BYTES)
                     }
                 }
 
                 val (width, height) = readExifCorrectedDimensions(outFile)
-                check(width > 0 && height > 0) {
-                    "Decoded image has invalid dimensions: ${width}x$height"
+                check(
+                    width in 1..MAX_IMAGE_DIMENSION_PX &&
+                        height in 1..MAX_IMAGE_DIMENSION_PX &&
+                        width.toLong() * height.toLong() <= MAX_IMAGE_PIXELS,
+                ) {
+                    "Decoded image has invalid or excessive dimensions: ${width}x$height"
                 }
 
                 val displayName = resolveDisplayName(uri)
@@ -238,9 +255,11 @@ class AndroidMediaImporter(
             }
         }
 
-    private fun cleanOldImageSessionFiles() {
+    private fun cleanOldSessionFiles() {
+        val cutoffMillis = System.currentTimeMillis() - SESSION_RETENTION_MILLIS
         sessionsDir.listFiles()?.forEach { file ->
-            if (file.isFile && file.name.startsWith(IMAGE_FILE_PREFIX)) {
+            if (!file.isFile) return@forEach
+            if (file.name.startsWith(IMAGE_FILE_PREFIX) || file.lastModified() < cutoffMillis) {
                 file.delete()
             }
         }
@@ -331,6 +350,10 @@ class AndroidMediaImporter(
         private const val IMAGE_FILE_PREFIX = "img_"
         private const val PDF_IMPORT_DPI = 300f
         private const val MAX_PDF_EDGE_PX = 4096
+        private const val MAX_IMPORT_IMAGE_BYTES = 50L * 1024L * 1024L
+        private const val MAX_IMAGE_DIMENSION_PX = 20_000
+        private const val MAX_IMAGE_PIXELS = 200_000_000L
+        private const val SESSION_RETENTION_MILLIS = 24L * 60L * 60L * 1000L
         private const val AUTO_TRIM_SAMPLE_MAX_EDGE = 512
         private const val WHITE_THRESHOLD = 248
     }

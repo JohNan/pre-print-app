@@ -28,7 +28,7 @@ Android's built-in print dialog gives you zero control over physical print size 
 - **UI**: Jetpack Compose BOM `2026.11.01`, Material 3, Navigation Compose `2.10.2`
 - **DI**: Koin `4.2.2`
 - **Data**: DataStore Preferences `1.3.0`, `kotlinx-serialization-json` `1.13.0`, Coroutines `1.11.0`
-- **Distribution & Telemetry**: GitHub Releases APK distribution, conditional Firebase Analytics & Crashlytics (when `app/google-services.json` exists)
+- **Distribution & Privacy**: GitHub Releases APK distribution, MIT-licensed, zero `INTERNET` permission (100% offline, no analytics/telemetry SDKs)
 - **Quality & Testing**: `ktlint` `14.2.0`, JUnit 4, MockK, Turbine, Robolectric, Roborazzi
 
 ## Modules
@@ -36,6 +36,9 @@ Android's built-in print dialog gives you zero control over physical print size 
 - `:app` — Android Compose UI, media import, PDF/print pipeline, and virtual print service
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for package structure and design details.
+
+## License
+[MIT](LICENSE)
 
 ## Support Development
 If ToScale saves your ink cartridge from another surprise poster, you can support ongoing open-source development via [GitHub Sponsors](https://github.com/sponsors/JohNan).
