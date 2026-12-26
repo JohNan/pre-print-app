@@ -28,7 +28,7 @@ jobs:
   validate:
     name: Fast Build Validation
     if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
-    runs-on: [self-hosted, android]
+    runs-on: ubuntu-latest
 
     permissions:
       contents: read
@@ -52,8 +52,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-disabled: true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -63,7 +61,7 @@ jobs:
 
   test:
     name: Unit Tests
-    runs-on: [self-hosted, android]
+    runs-on: ubuntu-latest
 
     permissions:
       contents: read
@@ -89,8 +87,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-disabled: true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -110,7 +106,7 @@ jobs:
 
   lint:
     name: Lint & Static Analysis
-    runs-on: [self-hosted, android]
+    runs-on: ubuntu-latest
 
     permissions:
       contents: read
@@ -136,8 +132,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-disabled: true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -161,7 +155,7 @@ jobs:
   quality-gate:
     name: Quality Gate
     needs: [test, lint]
-    runs-on: [self-hosted, android]
+    runs-on: ubuntu-latest
     if: always() && !cancelled()
 
     steps:
@@ -187,7 +181,7 @@ jobs:
     name: Full Build (Main Branch)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [quality-gate]
-    runs-on: [self-hosted, android]
+    runs-on: ubuntu-latest
 
     permissions:
       contents: read
@@ -211,8 +205,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-disabled: true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
