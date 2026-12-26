@@ -28,18 +28,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.x'
-
       - name: Calculate Version Code and Name
         id: version
-        uses: JohNan/android-workflows/actions/resolve-version@v1
-        with:
-          mode: debug
-          version_override: ${{ inputs.version_name }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          VERSION_OVERRIDE: ${{ inputs.version_name }}
+        run: |
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+          VERSION_CODE="$(git rev-list --count HEAD)"
+          if [ -n "$VERSION_OVERRIDE" ]; then
+            VERSION_NAME="$VERSION_OVERRIDE"
+          else
+            VERSION_NAME="0.1.0-dev.${VERSION_CODE}.${SHORT_SHA}"
+          fi
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v6

@@ -54,4 +54,4 @@ com.johnan.preprint
 ## 7. CI/CD & Release Integration
 - Runs entirely on `ubuntu-latest` GitHub-hosted runners (`.github/workflows/ci.yml`, `build-debug.yml`, `release.yml`, `release-drafter.yml`).
 - Distributed via **GitHub Releases** only (`.github/workflows/release.yml` builds, signs, checksums, and attaches `PrePrint-<version>.apk` on published releases/pre-releases).
-- `versionCode` and `versionName` are resolved via `JohNan/android-workflows/actions/resolve-version@v1` and passed through `VERSION_CODE` / `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).
+- `versionCode` (git commit count) and `versionName` (release tag or dev build suffix) are passed through `VERSION_CODE` / `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).

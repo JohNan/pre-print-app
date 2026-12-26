@@ -6,11 +6,17 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+  pull-requests: read
+
 jobs:
   update_draft_release:
-    permissions:
-      contents: write
-    uses: JohNan/android-workflows/.github/workflows/release-drafter.yml@v1
-    with:
-      locales: 'en-US'
-    secrets: inherit
+    name: Update Draft Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Update Draft Release Notes
+        uses: release-drafter/release-drafter@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
