@@ -15,7 +15,7 @@ jobs:
       contents: read
     uses: JohNan/android-workflows/.github/workflows/publish-store-listings.yml@v1
     with:
-      package_name: com.johnan.template
+      package_name: com.johnan.preprint
       pricing_only: ${{ inputs.pricing_only }}
       sync_pricing: false
     secrets: inherit

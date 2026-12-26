@@ -40,11 +40,11 @@
 -keep class * extends androidx.lifecycle.ViewModel {
     public <init>(...);
 }
--keep class com.johnan.template.presentation.**ViewModel {
+-keep class com.johnan.preprint.presentation.**ViewModel {
     public <init>(...);
     *;
 }
--keep class com.johnan.template.di.** { *; }
+-keep class com.johnan.preprint.di.** { *; }
 
 # --- Room Database, Entities, DAOs ---
 -dontwarn androidx.room.paging.**
@@ -57,13 +57,13 @@
     public <init>(...);
     *;
 }
--keep class com.johnan.template.data.local.** { *; }
--keep class com.johnan.template.data.preferences.** { *; }
--keep class com.johnan.template.data.repository.** { *; }
--keep class com.johnan.template.domain.model.** { *; }
--keep class com.johnan.template.domain.repository.** { *; }
--keep class com.johnan.template.core.** { *; }
+-keep class com.johnan.preprint.data.local.** { *; }
+-keep class com.johnan.preprint.data.preferences.** { *; }
+-keep class com.johnan.preprint.data.repository.** { *; }
+-keep class com.johnan.preprint.domain.model.** { *; }
+-keep class com.johnan.preprint.domain.repository.** { *; }
+-keep class com.johnan.preprint.core.** { *; }
 
 # --- Coroutines & Service rules ---
--keepclassmembers class com.johnan.template.** extends kotlin.coroutines.jvm.internal.BaseContinuationImpl { *; }
--keep class com.johnan.template.service.** { *; }
+-keepclassmembers class com.johnan.preprint.** extends kotlin.coroutines.jvm.internal.BaseContinuationImpl { *; }
+-keep class com.johnan.preprint.service.** { *; }

@@ -12,7 +12,7 @@ run = "./gradlew ktlintCheck"
 
 [tasks.test]
 description = "JVM unit tests (incl. Robolectric)"
-run = "./gradlew :core:test :app:testDebugUnitTest"
+run = "./gradlew :preprint-core:test :app:testDebugUnitTest"
 
 [tasks.build]
 description = "Assemble debug APK"
@@ -20,4 +20,4 @@ run = "./gradlew assembleDebug"
 
 [tasks.verify]
 description = "Full local gate: lint + unit tests + debug build"
-run = "./gradlew ktlintCheck :core:test :app:testDebugUnitTest assembleDebug"
+run = "./gradlew ktlintCheck :preprint-core:test :app:testDebugUnitTest assembleDebug"

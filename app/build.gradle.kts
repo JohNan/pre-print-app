@@ -2,10 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.ksp)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.room)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.play.publisher)
 }
@@ -21,18 +19,14 @@ kotlin {
     }
 }
 
-room {
-    schemaDirectory("$projectDir/schemas")
-}
-
 android {
-    namespace = "com.johnan.template"
+    namespace = "com.johnan.preprint"
     compileSdk = 37
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "com.johnan.template"
-        minSdk = 33
+        applicationId = "com.johnan.preprint"
+        minSdk = 29
         targetSdk = 36
         versionCode = providers.environmentVariable("VERSION_CODE").orNull?.toIntOrNull() ?: 1
         versionName = providers.environmentVariable("VERSION_NAME").orNull ?: "1.0-dev"
@@ -72,7 +66,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
-            resValue("string", "app_name", "AndroidAppTemplate (Debug)")
+            resValue("string", "app_name", "PrePrint (Debug)")
             buildConfigField("boolean", "IS_DEBUG_BUILD", "true")
             signingConfig = signingConfigs.getByName("debug")
         }
@@ -81,7 +75,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             isDebuggable = false
-            resValue("string", "app_name", "AndroidAppTemplate")
+            resValue("string", "app_name", "PrePrint")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -121,14 +115,10 @@ android {
             isIncludeAndroidResources = true
         }
     }
-
-    sourceSets {
-        getByName("test").assets.directories.add("$projectDir/schemas")
-    }
 }
 
 dependencies {
-    implementation(project(":core"))
+    implementation(project(":preprint-core"))
 
     // Core Android
     implementation(libs.androidx.appcompat)
@@ -151,10 +141,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
 
-    // Room
-    implementation(libs.bundles.room)
-    ksp(libs.androidx.room.compiler)
-
     // DataStore
     implementation(libs.androidx.datastore.preferences)
 
@@ -168,7 +154,6 @@ dependencies {
 
     // Testing
     testImplementation(libs.bundles.unit.test)
-    testImplementation(libs.androidx.room.testing)
     testImplementation(libs.robolectric.nativeruntime)
 
     // Roborazzi screenshot testing
