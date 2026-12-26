@@ -16,7 +16,7 @@ Precision print scaling, cropping, and positioning utility for Android. Share an
 - **UI**: Jetpack Compose BOM `2026.11.01`, Material 3, Navigation Compose `2.10.2`
 - **DI**: Koin `4.2.2`
 - **Data**: DataStore Preferences `1.3.0`, `kotlinx-serialization-json` `1.13.0`, Coroutines `1.11.0`
-- **Updates & Telemetry**: Play In-App Updates (`app-update-ktx`), conditional Firebase Analytics & Crashlytics (when `app/google-services.json` exists)
+- **Distribution & Telemetry**: GitHub Releases APK distribution, conditional Firebase Analytics & Crashlytics (when `app/google-services.json` exists)
 - **Quality & Testing**: `ktlint` `14.2.0`, JUnit 4, MockK, Turbine, Robolectric, Roborazzi
 
 ## Modules

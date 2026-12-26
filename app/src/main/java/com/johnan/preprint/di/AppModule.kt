@@ -10,8 +10,6 @@ import com.johnan.preprint.presentation.settings.SettingsViewModel
 import com.johnan.preprint.print.ExactScalePdfGenerator
 import com.johnan.preprint.print.PdfExportHelper
 import com.johnan.preprint.print.PrintJobLauncher
-import com.johnan.preprint.service.InAppUpdateController
-import com.johnan.preprint.service.PlayInAppUpdateCoordinator
 import com.johnan.preprint.service.PrintServiceStatusHelper
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
@@ -49,10 +47,6 @@ val appModule =
             PrintServiceStatusHelper(context = androidContext())
         }
 
-        single<InAppUpdateController> {
-            PlayInAppUpdateCoordinator(context = androidContext())
-        }
-
         viewModel {
             EditorViewModel(
                 preferencesRepository = get(),
@@ -66,7 +60,6 @@ val appModule =
         viewModel {
             SettingsViewModel(
                 preferencesRepository = get(),
-                updateController = get(),
                 printServiceStatusHelper = get(),
             )
         }

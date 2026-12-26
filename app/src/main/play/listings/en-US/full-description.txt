@@ -1,1 +1,0 @@
-PrePrint is a Clean Architecture Android application scaffold built with Jetpack Compose, Material 3, Koin, Room, and DataStore.

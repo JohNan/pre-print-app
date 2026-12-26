@@ -5,7 +5,6 @@ plugins {
     alias(libs.plugins.ktlint)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.roborazzi)
-    alias(libs.plugins.play.publisher)
 }
 
 if (file("google-services.json").exists()) {
@@ -144,9 +143,6 @@ dependencies {
     // DataStore
     implementation(libs.androidx.datastore.preferences)
 
-    // Play In-App Updates
-    implementation(libs.play.app.update)
-
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
@@ -186,28 +182,4 @@ tasks.withType<Test> {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
         showStandardStreams = true
     }
-}
-
-play {
-    val envPath = System.getenv("PLAY_SERVICE_ACCOUNT_JSON")
-    val localServiceAccount =
-        rootProject.projectDir
-            .listFiles { f ->
-                f.isFile &&
-                    f.extension == "json" &&
-                    (
-                        f.name.startsWith("johantestproject") ||
-                            f.name.contains("service-account") ||
-                            f.name == "play-service-account.json"
-                    )
-            }?.firstOrNull()
-
-    val keyFile =
-        when {
-            !envPath.isNullOrEmpty() -> file(envPath)
-            localServiceAccount != null && localServiceAccount.exists() -> localServiceAccount
-            else -> rootProject.file("play-service-account.json")
-        }
-    serviceAccountCredentials.set(keyFile)
-    defaultToAppBundles.set(true)
 }

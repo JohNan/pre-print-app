@@ -49,7 +49,6 @@ import com.johnan.preprint.core.OutputDpi
 import com.johnan.preprint.core.PaperOrientation
 import com.johnan.preprint.core.PaperSize
 import com.johnan.preprint.domain.model.AppThemeMode
-import com.johnan.preprint.service.UpdateCheckResult
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,7 +59,6 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val userSettings by viewModel.userSettings.collectAsStateWithLifecycle()
-    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val canDrawOverlays by viewModel.canDrawOverlays.collectAsStateWithLifecycle()
     val areNotificationsEnabled by viewModel.areNotificationsEnabled.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -382,70 +380,9 @@ fun SettingsScreen(
 
             item {
                 Text(
-                    text = stringResource(R.string.settings_section_updates),
+                    text = stringResource(R.string.settings_section_about),
                     style = MaterialTheme.typography.titleMedium,
                 )
-            }
-
-            item {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.settings_app_updates_title),
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            val statusText =
-                                when {
-                                    updateState.isChecking ->
-                                        stringResource(R.string.settings_app_updates_checking)
-                                    updateState.isFlexibleUpdateDownloaded ->
-                                        stringResource(R.string.settings_app_updates_ready)
-                                    updateState.isDownloading ->
-                                        stringResource(R.string.settings_app_updates_downloading)
-                                    updateState.isUpdateAvailable ->
-                                        stringResource(
-                                            R.string.settings_app_updates_available,
-                                            updateState.availableVersionCode,
-                                        )
-                                    updateState.lastCheckResult == UpdateCheckResult.UP_TO_DATE ->
-                                        stringResource(R.string.settings_app_updates_up_to_date)
-                                    updateState.lastCheckResult == UpdateCheckResult.ERROR ->
-                                        stringResource(R.string.settings_app_updates_error)
-                                    else ->
-                                        stringResource(R.string.settings_app_updates_desc_idle)
-                                }
-                            Text(
-                                text = statusText,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-
-                        if (updateState.isFlexibleUpdateDownloaded) {
-                            TextButton(onClick = viewModel::installDownloadedUpdate) {
-                                Text(text = stringResource(R.string.settings_app_updates_restart_action))
-                            }
-                        } else {
-                            TextButton(
-                                onClick = viewModel::checkForUpdates,
-                                enabled = !updateState.isChecking,
-                            ) {
-                                Text(text = stringResource(R.string.settings_app_updates_check_action))
-                            }
-                        }
-                    }
-                }
             }
 
             item {

@@ -10,8 +10,6 @@ import com.johnan.preprint.core.PaperSize
 import com.johnan.preprint.domain.model.AppThemeMode
 import com.johnan.preprint.domain.model.UserSettings
 import com.johnan.preprint.domain.repository.PreferencesRepository
-import com.johnan.preprint.service.InAppUpdateController
-import com.johnan.preprint.service.InAppUpdateState
 import com.johnan.preprint.service.PrintServiceStatusHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,7 +20,6 @@ import kotlinx.coroutines.launch
 
 class SettingsViewModel(
     private val preferencesRepository: PreferencesRepository,
-    private val updateController: InAppUpdateController,
     private val printServiceStatusHelper: PrintServiceStatusHelper,
 ) : ViewModel() {
     val userSettings: StateFlow<UserSettings> =
@@ -31,8 +28,6 @@ class SettingsViewModel(
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = UserSettings(),
         )
-
-    val updateState: StateFlow<InAppUpdateState> = updateController.updateState
 
     private val _canDrawOverlays = MutableStateFlow(printServiceStatusHelper.canDrawOverlays())
     val canDrawOverlays: StateFlow<Boolean> = _canDrawOverlays.asStateFlow()
@@ -96,16 +91,4 @@ class SettingsViewModel(
     fun printSettingsIntent(): Intent = printServiceStatusHelper.createPrintSettingsIntent()
 
     fun overlayPermissionIntent(): Intent = printServiceStatusHelper.createOverlayPermissionIntent()
-
-    fun checkForUpdates() {
-        viewModelScope.launch {
-            updateController.checkForUpdates(isManual = true)
-        }
-    }
-
-    fun installDownloadedUpdate() {
-        viewModelScope.launch {
-            updateController.completeUpdate()
-        }
-    }
 }

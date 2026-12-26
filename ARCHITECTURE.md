@@ -22,7 +22,7 @@ com.johnan.preprint
 │   ├── settings (SettingsScreen, SettingsViewModel)
 │   └── theme (Color, Typography, AppTheme)
 ├── print (PrintRequest, PrintJobLauncher, PdfExportHelper)
-└── service (PrePrintService, PrintServiceStatusHelper, InAppUpdateController)
+└── service (PrePrintService, PrintServiceStatusHelper)
 ```
 
 ## 3. Canonical Coordinate Model (`:preprint-core`)
@@ -52,5 +52,6 @@ com.johnan.preprint
 - All user preferences persist in Jetpack DataStore Preferences and flow reactively through `PreferencesRepository.userSettingsFlow`.
 
 ## 7. CI/CD & Release Integration
-- Uses `JohNan/android-workflows@v1` for debug builds, releases, pre-releases, release drafting, and Play Store listings.
-- `versionCode` and `versionName` are read from `VERSION_CODE` and `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).
+- Runs entirely on `ubuntu-latest` GitHub-hosted runners (`.github/workflows/ci.yml`, `build-debug.yml`, `release.yml`, `release-drafter.yml`).
+- Distributed via **GitHub Releases** only (`.github/workflows/release.yml` builds, signs, checksums, and attaches `PrePrint-<version>.apk` on published releases/pre-releases).
+- `versionCode` and `versionName` are resolved via `JohNan/android-workflows/actions/resolve-version@v1` and passed through `VERSION_CODE` / `VERSION_NAME` environment variables (defaulting locally to `1` and `1.0-dev`).
