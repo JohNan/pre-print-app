@@ -37,8 +37,9 @@ com.johnan.toscale
 ## 4. Hybrid Entry Points
 1. **Direct App Launch**: Photo Picker (`ActivityResultContracts.PickVisualMedia`).
 2. **Share / View Intents**: `ACTION_SEND` and `ACTION_VIEW` for `image/*` MIME types routed through `MainActivity` (`launchMode="singleTop"`, handled in both `onCreate` and `onNewIntent`).
-3. **Virtual Print Service (`ToScalePrintService`)**: Registers the **ToScale** virtual printer (`android.printservice.PrintService`). Incoming print jobs are written to an app-private PDF, optionally auto-launched when `SYSTEM_ALERT_WINDOW` is granted, or surfaced via a tap-to-open notification carrying `EXTRA_INCOMING_PDF_PATH`.
+3. **Virtual Print Service (`ToScalePrintService`)**: Registers the **ToScale** virtual printer (`android.printservice.PrintService`). Incoming print jobs are written to an app-private PDF with a strict 100 MB copy limit, optionally auto-launched when `SYSTEM_ALERT_WINDOW` is granted, or surfaced via a tap-to-open notification pointing to the unexported `IncomingPrintRouterActivity` (`exported="false"`), which hands off a one-time `SecureRandom` token via `IncomingPrintHandoff` to `MainActivity`.
 4. **First-Run Setup Wizard Gating**: On first launch, `AppNavHost` routes through `OnboardingScreen` to guide enabling the **ToScale** print service, Notifications, and optional Instant Auto-Launch while preserving any preloaded Share/View/Print media in the activity-scoped `EditorViewModel`. Users can replay the wizard anytime from `SettingsScreen`.
+5. **Security & Offline Isolation**: No `INTERNET`, network, or telemetry/Firebase SDK permissions are requested; `ACTION_VIEW` excludes `CATEGORY_BROWSABLE`; `MediaImporter` accepts only external `content://` URIs (blocking `file://` and self-owned authorities) with bounded stream copies (50 MB images / 100 MB PDFs) and image-dimension caps (20,000 px / 200 MP); explicit `data_extraction_rules.xml` and `backup_rules.xml` exclude all app data from cloud/device backups.
 
 ## 5. Image & PDF Pipeline
 - Source images and PDF pages are imported into session files via `MediaImporter` (`ImageDecoder` / `PdfRenderer`).

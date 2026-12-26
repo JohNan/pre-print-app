@@ -22,6 +22,7 @@ import com.johnan.toscale.presentation.navigation.NavRoutes
 import com.johnan.toscale.presentation.settings.OnboardingGateState
 import com.johnan.toscale.presentation.settings.SettingsViewModel
 import com.johnan.toscale.presentation.theme.AppTheme
+import com.johnan.toscale.service.IncomingPrintHandoff
 import com.johnan.toscale.service.ToScalePrintService
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.io.File
@@ -36,7 +37,7 @@ class MainActivity : ComponentActivity() {
 
         window.isNavigationBarContrastEnforced = false
 
-        if (intent?.hasExtra(ToScalePrintService.EXTRA_INCOMING_PDF_PATH) == true) {
+        if (intent?.hasExtra(ToScalePrintService.EXTRA_INCOMING_JOB_TOKEN) == true) {
             handleIncomingIntent(intent)
         } else if (savedInstanceState == null) {
             handleIncomingIntent(intent)
@@ -84,13 +85,14 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncomingIntent(intent: Intent?) {
         if (intent == null) return
-        if (intent.hasExtra(ToScalePrintService.EXTRA_INCOMING_PDF_PATH)) {
-            val pdfPath = intent.getStringExtra(ToScalePrintService.EXTRA_INCOMING_PDF_PATH)
-            intent.removeExtra(ToScalePrintService.EXTRA_INCOMING_PDF_PATH)
-            if (!pdfPath.isNullOrBlank()) {
+        if (intent.hasExtra(ToScalePrintService.EXTRA_INCOMING_JOB_TOKEN)) {
+            val token = intent.getStringExtra(ToScalePrintService.EXTRA_INCOMING_JOB_TOKEN)
+            intent.removeExtra(ToScalePrintService.EXTRA_INCOMING_JOB_TOKEN)
+            val handedOff = IncomingPrintHandoff.consume(token)
+            if (handedOff != null) {
                 val allowedDir = File(cacheDir, ToScalePrintService.INCOMING_DIR_NAME).canonicalFile
-                val candidate = File(pdfPath).canonicalFile
-                if (candidate.path.startsWith(allowedDir.path + File.separator) && candidate.isFile) {
+                val candidate = runCatching { handedOff.canonicalFile }.getOrNull()
+                if (candidate != null && candidate.parentFile == allowedDir && candidate.isFile) {
                     editorViewModel.loadIncomingPdf(candidate)
                 }
             }

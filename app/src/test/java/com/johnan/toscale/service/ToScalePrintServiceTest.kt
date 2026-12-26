@@ -56,5 +56,6 @@ class ToScalePrintServiceTest {
         assertEquals("toscale_printer", ToScalePrintService.PRINTER_LOCAL_ID)
         assertEquals("toscale_incoming_jobs", ToScalePrintService.NOTIFICATION_CHANNEL_ID)
         assertEquals("com.johnan.toscale.EXTRA_INCOMING_PDF_PATH", ToScalePrintService.EXTRA_INCOMING_PDF_PATH)
+        assertEquals("com.johnan.toscale.EXTRA_INCOMING_JOB_TOKEN", ToScalePrintService.EXTRA_INCOMING_JOB_TOKEN)
     }
 }

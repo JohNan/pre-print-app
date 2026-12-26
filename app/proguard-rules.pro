@@ -5,10 +5,6 @@
 -keepattributes EnclosingMethod
 -keepattributes Exceptions
 
-# --- Firebase Crashlytics ---
--keep class com.google.firebase.crashlytics.** { *; }
--dontwarn com.google.firebase.crashlytics.**
-
 # --- Kotlinx Serialization ---
 -keepattributes *Annotation*,InnerClasses
 -dontnote kotlinx.serialization.SerializationKt
