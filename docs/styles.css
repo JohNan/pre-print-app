@@ -902,6 +902,167 @@ code {
   text-decoration: underline;
 }
 
+/* Subtle non-motion hover transitions */
+.compare-card,
+.card,
+.step-card,
+.workflow-card,
+.support-banner {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.compare-card:hover,
+.card:hover,
+.step-card:hover,
+.workflow-card:hover,
+.support-banner:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 14px 30px -18px var(--shadow);
+}
+
+/* ==========================================================================
+   Minimalistic Animations (opt-in under prefers-reduced-motion: no-preference)
+   Follows modern-web-guidance motion & scroll-entry-exit-effects guides.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hero-stage-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes hero-snap-scale {
+    from {
+      opacity: 0.4;
+      translate: 18% 22%;
+      scale: 1.45;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes guide-flash {
+    0% {
+      opacity: 0;
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes pill-pop {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+      scale: 0.94;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  .hero-copy {
+    animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-paper-stage {
+    animation: hero-stage-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  .hero-placed-photo {
+    transform-origin: top left;
+    animation: hero-snap-scale 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-sheet:hover .hero-placed-photo {
+    scale: 1.03;
+  }
+
+  .hero-snap-v,
+  .hero-snap-h {
+    animation: guide-flash 0.9s ease 0.25s both;
+  }
+
+  .hero-dim-pill {
+    animation: pill-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+  }
+
+  .compare-card,
+  .card,
+  .step-card,
+  .workflow-card,
+  .support-banner {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      translate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .compare-card:hover,
+  .card:hover,
+  .step-card:hover,
+  .workflow-card:hover,
+  .support-banner:hover {
+    translate: 0 -2px;
+  }
+
+  .card-icon {
+    transition: scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card:hover .card-icon {
+    scale: 1.06;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        translate: 0 18px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .compare-card,
+    .card,
+    .step-card,
+    .workflow-card,
+    .support-banner {
+      animation: reveal-up auto linear backwards;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 900px) {
   .hero-inner {
