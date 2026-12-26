@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://johnan.github.io/toscale/">
+    <img src="docs/assets/readme-hero.png" alt="ToScale — Exact-size printing for Android" width="100%">
+  </a>
+</p>
+
 # ToScale
 
 **Android thinks every image deserves to be a full-page poster. Your ink cartridge disagrees.**
