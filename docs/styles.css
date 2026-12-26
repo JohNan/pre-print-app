@@ -166,11 +166,13 @@ body {
   line-height: 1.65;
   color: var(--text);
   background-color: var(--bg);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 img,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
 }
@@ -611,6 +613,8 @@ code {
 
 /* Video Showcase */
 .showcase-frame {
+  width: 100%;
+  max-width: 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -619,9 +623,18 @@ code {
   aspect-ratio: 16 / 9;
 }
 
+.showcase-frame.is-portrait {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 340px);
+  max-height: 75svh;
+  margin-inline: auto;
+}
+
 .showcase-video {
   width: 100%;
-  height: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
 
@@ -1138,6 +1151,14 @@ code {
   .step-card {
     flex-direction: column;
     gap: 0.75rem;
+  }
+
+  .showcase-frame {
+    border-radius: var(--radius-md);
+  }
+
+  .showcase-chapters {
+    justify-content: center;
   }
 
   .accordion-content {
