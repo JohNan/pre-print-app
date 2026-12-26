@@ -21,6 +21,7 @@
 
       <nav class="site-nav" aria-label="Primary">
         <a href="#why">Why</a>
+        <a href="#showcase">Showcase</a>
         <a href="#features">Features</a>
         <a href="#setup">Setup</a>
         <a href="#how-to-use">How to Use</a>
@@ -175,8 +176,41 @@
       </div>
     </section>
 
+    <!-- Video Showcase -->
+    <section class="section section-alt" id="showcase" aria-labelledby="showcase-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="showcase-heading">See ToScale in Action</h2>
+          <p>A 15-second walkthrough from stretched Android print to exact millimetre layout.</p>
+        </div>
+
+        <div class="showcase-frame">
+          <video
+            id="showcase-video"
+            class="showcase-video"
+            controls
+            playsinline
+            preload="metadata"
+            width="1280"
+            height="720"
+            poster="assets/showcase-poster.png"
+          >
+            <source src="assets/toscale-showcase.mp4" type="video/mp4">
+            <track kind="captions" src="assets/showcase.vtt" srclang="en" label="English" default>
+          </video>
+        </div>
+
+        <div class="showcase-chapters" role="group" aria-label="Video chapters">
+          <button type="button" class="chapter-btn is-active" data-seek="0">0:00 The Problem</button>
+          <button type="button" class="chapter-btn" data-seek="3.6">0:04 Virtual Printer</button>
+          <button type="button" class="chapter-btn" data-seek="7.1">0:07 Exact mm Layout</button>
+          <button type="button" class="chapter-btn" data-seek="12.1">0:12 Print &amp; Export</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Features -->
-    <section class="section section-alt" id="features" aria-labelledby="features-heading">
+    <section class="section" id="features" aria-labelledby="features-heading">
       <div class="container">
         <div class="section-header">
           <h2 id="features-heading">Built for Precision, Not Guesswork</h2>
@@ -255,7 +289,7 @@
     </section>
 
     <!-- First-Time Setup -->
-    <section class="section" id="setup" aria-labelledby="setup-heading">
+    <section class="section section-alt" id="setup" aria-labelledby="setup-heading">
       <div class="container">
         <div class="section-header">
           <h2 id="setup-heading">First-Time Setup</h2>
@@ -289,7 +323,7 @@
     </section>
 
     <!-- How to Use -->
-    <section class="section section-alt" id="how-to-use" aria-labelledby="how-heading">
+    <section class="section" id="how-to-use" aria-labelledby="how-heading">
       <div class="container">
         <div class="section-header">
           <h2 id="how-heading">Three Ways to Start a Print</h2>
@@ -319,7 +353,7 @@
     </section>
 
     <!-- FAQ Accordion -->
-    <section class="section" id="faq" aria-labelledby="faq-heading">
+    <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
       <div class="container container-narrow">
         <div class="section-header">
           <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -357,7 +391,7 @@
       </div>
     </section>
     <!-- Support Development -->
-    <section class="section section-alt" id="support" aria-labelledby="support-heading">
+    <section class="section" id="support" aria-labelledby="support-heading">
       <div class="container container-narrow">
         <div class="support-banner">
           <div>
@@ -384,5 +418,27 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    const video = document.getElementById("showcase-video");
+    const buttons = Array.from(document.querySelectorAll(".chapter-btn"));
+    if (video && buttons.length) {
+      const setActive = (current) => {
+        buttons.forEach((btn) => btn.classList.toggle("is-active", btn === current));
+      };
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          video.currentTime = Number(btn.dataset.seek);
+          setActive(btn);
+          video.play().catch(() => {});
+        });
+      });
+      video.addEventListener("timeupdate", () => {
+        const t = video.currentTime;
+        const active = buttons.reduce((best, btn) => (t >= Number(btn.dataset.seek) ? btn : best), buttons[0]);
+        setActive(active);
+      });
+    }
+  </script>
 </body>
 </html>
