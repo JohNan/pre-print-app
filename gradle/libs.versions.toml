@@ -2,7 +2,7 @@
 # Core Android
 agp = "9.5.3"
 kotlin = "2.4.21"
-ksp = "2.3.14"
+ksp = "2.3.16"
 core-ktx = "1.19.1"
 appcompat = "1.8.0"
 lifecycle = "2.11.1"
