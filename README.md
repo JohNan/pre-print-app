@@ -8,7 +8,9 @@
 
 **Android thinks every image deserves to be a full-page poster. Your ink cartridge disagrees.**
 
-Android's built-in print dialog gives you zero control over physical print size or placement—small photos get blown up, clipped, or dropped at mystery scale, and giant PDF margins stay right where they are. **ToScale** fixes that: share an image, pick a photo, or print through the **ToScale** virtual printer to crop, scale, and place content at exact physical dimensions (`mm`, `cm`, or `in`) before ink hits paper or you export a print-ready PDF.
+Need a 45×35 mm ID photo, a 5 cm jar sticker, or a 1:1 craft template on A4 or Letter paper? On Android, the system print screen gives you copies, color, and orientation—but zero control over real-world size or placement. Small graphics get stretched edge-to-edge or centered at an unpredictable scale, leaving you to eyeball sizes inside a word processor or walk over to a laptop just to print one small thing.
+
+**ToScale** adds the missing step right before paper leaves the tray: pick a photo, share an image, or print from any app through the **ToScale** virtual printer to crop, auto-trim wasteful PDF borders, dial in exact physical dimensions (`mm`, `cm`, or `in`), and send a millimeter-accurate layout to your real printer (or export a print-ready PDF). Completely offline—ToScale doesn't even request the `INTERNET` or storage permissions.
 
 - **[Website & User Guide](https://johnan.github.io/toscale/)**
 - **[Download Latest Release APK](https://github.com/JohNan/toscale/releases/latest)**
