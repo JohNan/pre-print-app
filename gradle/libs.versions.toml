@@ -8,7 +8,7 @@ lifecycle = "2.11.1"
 activity-compose = "1.13.0"
 
 # Compose
-compose-bom = "2026.11.01"
+compose-bom = "2026.12.00"
 
 # Navigation
 navigation-compose = "2.10.2"
