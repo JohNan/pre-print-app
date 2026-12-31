@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.print.PrintAttributes
+import android.print.PrintJobId
 import android.print.PrinterCapabilitiesInfo
 import android.print.PrinterId
 import android.print.PrinterInfo
@@ -24,8 +25,11 @@ import com.johnan.toscale.core.OutputDpi
 import com.johnan.toscale.core.PaperSize
 import com.johnan.toscale.data.media.copyWithLimit
 import com.johnan.toscale.print.PrintJobLauncher
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -35,11 +39,17 @@ import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 
 class ToScalePrintService : PrintService() {
-    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val serviceScope = CoroutineScope(SupervisorJob())
+    private val activeJobs = ConcurrentHashMap<PrintJobId, Job>()
+    internal var ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    internal var mainDispatcher: CoroutineDispatcher = Dispatchers.Main
 
     override fun onDestroy() {
+        activeJobs.clear()
         serviceScope.cancel()
         super.onDestroy()
     }
@@ -48,63 +58,119 @@ class ToScalePrintService : PrintService() {
         ToScaleDiscoverySession()
 
     override fun onRequestCancelPrintJob(printJob: PrintJob) {
-        printJob.cancel()
+        handleRequestCancelPrintJob(printJob)
     }
 
     override fun onPrintJobQueued(printJob: PrintJob) {
+        handlePrintJobQueued(printJob)
+    }
+
+    internal fun handleRequestCancelPrintJob(printJob: PrintJob) {
+        printJob.id?.let { activeJobs.remove(it)?.cancel() }
+        if (printJob.isQueued || printJob.isStarted || printJob.isBlocked) {
+            printJob.cancel()
+        }
+    }
+
+    internal fun handlePrintJobQueued(printJob: PrintJob) {
+        if (!printJob.isStarted && !printJob.start()) {
+            return
+        }
+
         val documentData = printJob.document.data
         if (documentData == null) {
             printJob.fail("Empty print document")
             return
         }
 
-        serviceScope.launch {
-            val incomingDir = File(cacheDir, INCOMING_DIR_NAME).apply { mkdirs() }
-            val outFile = File(incomingDir, "job_${UUID.randomUUID()}.pdf")
+        val jobId = printJob.id
+        val documentClosed = AtomicBoolean(false)
+        val job =
+            serviceScope.launch(ioDispatcher) {
+                val incomingDir = File(cacheDir, INCOMING_DIR_NAME).apply { mkdirs() }
+                val outFile = File(incomingDir, "job_${UUID.randomUUID()}.pdf")
 
-            val copyError =
-                try {
-                    cleanExpiredJobs(incomingDir)
-                    ParcelFileDescriptor.AutoCloseInputStream(documentData).use { input ->
-                        BufferedOutputStream(FileOutputStream(outFile)).use { output ->
-                            copyWithLimit(input, output, MAX_INCOMING_PDF_BYTES)
+                val copyError =
+                    try {
+                        cleanExpiredJobs(incomingDir)
+                        if (!documentClosed.compareAndSet(false, true)) {
+                            throw CancellationException("Document descriptor already closed")
                         }
-                    }
-                    null
-                } catch (e: Exception) {
-                    outFile.delete()
-                    e
-                }
-
-            withContext(Dispatchers.Main) {
-                if (copyError != null) {
-                    printJob.fail("Failed to save incoming print job")
-                    return@withContext
-                }
-                printJob.complete()
-
-                val launchIntent =
-                    Intent(this@ToScalePrintService, IncomingPrintRouterActivity::class.java).apply {
-                        putExtra(EXTRA_INCOMING_PDF_PATH, outFile.absolutePath)
-                        addFlags(
-                            Intent.FLAG_ACTIVITY_NEW_TASK or
-                                Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                                Intent.FLAG_ACTIVITY_CLEAR_TOP,
-                        )
+                        ParcelFileDescriptor.AutoCloseInputStream(documentData).use { input ->
+                            BufferedOutputStream(FileOutputStream(outFile)).use { output ->
+                                copyWithLimit(input, output, MAX_INCOMING_PDF_BYTES)
+                            }
+                        }
+                        null
+                    } catch (e: CancellationException) {
+                        outFile.delete()
+                        throw e
+                    } catch (e: Exception) {
+                        outFile.delete()
+                        e
                     }
 
-                if (Settings.canDrawOverlays(this@ToScalePrintService)) {
-                    val started =
-                        runCatching {
-                            startActivity(launchIntent)
-                        }.isSuccess
-                    if (!started) {
-                        postIncomingJobNotification(launchIntent)
+                var delivered = false
+                try {
+                    withContext(mainDispatcher) {
+                        if (copyError != null) {
+                            if (printJob.isQueued || printJob.isStarted || printJob.isBlocked) {
+                                printJob.fail("Failed to save incoming print job")
+                            }
+                            return@withContext
+                        }
+                        if (!printJob.isStarted || !printJob.complete()) {
+                            outFile.delete()
+                            return@withContext
+                        }
+
+                        delivered = true
+                        deliverIncomingPdf(outFile)
                     }
-                } else {
-                    postIncomingJobNotification(launchIntent)
+                } catch (e: CancellationException) {
+                    if (!delivered) {
+                        outFile.delete()
+                    }
+                    throw e
                 }
             }
+
+        if (jobId != null) {
+            activeJobs[jobId] = job
+        }
+        job.invokeOnCompletion {
+            if (documentClosed.compareAndSet(false, true)) {
+                runCatching { documentData.close() }
+            }
+            if (jobId != null) {
+                activeJobs.remove(jobId, job)
+            }
+        }
+    }
+
+    private fun deliverIncomingPdf(outFile: File) {
+        val launchIntent =
+            Intent(this, IncomingPrintRouterActivity::class.java).apply {
+                putExtra(EXTRA_INCOMING_PDF_PATH, outFile.absolutePath)
+                addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP,
+                )
+            }
+
+        if (Settings.canDrawOverlays(this)) {
+            val started =
+                runCatching {
+                    startActivity(launchIntent)
+                }.isSuccess
+            if (started) {
+                NotificationManagerCompat.from(this).cancel(NOTIFICATION_ID)
+            } else {
+                postIncomingJobNotification(launchIntent)
+            }
+        } else {
+            postIncomingJobNotification(launchIntent)
         }
     }
 
