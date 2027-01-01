@@ -35,7 +35,7 @@ espresso = "3.7.0"
 
 # Quality & Tooling
 ktlint = "15.0.1"
-roborazzi = "1.79.0"
+roborazzi = "1.84.0"
 
 [libraries]
 # Core Android
